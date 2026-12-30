@@ -44,11 +44,17 @@ See per-driver summaries in [results/summary-codex.md](results/summary-codex.md)
 
 ## Charts
 
-### Pareto Frontier (X-Y Tradeoffs)
+### Quadrant & Pareto Frontier Plots (Up and to the Right = Better)
 
-![Pareto Frontier: Owned Code vs. Runtime Speed](charts/pareto_code_vs_speed.svg)
+![Quadrant 1: Code Conciseness vs. Runtime Speed](charts/pareto_code_vs_speed.svg?v=2)
 
-![Pareto Frontier: Agent Output Tokens vs. Runtime Speed](charts/pareto_tokens_vs_speed.svg)
+![Quadrant 2: Token Efficiency vs. Runtime Speed](charts/pareto_tokens_vs_speed.svg?v=2)
+
+![Quadrant 3: Agent Tokens vs. Owned Code Size](charts/pareto_tokens_vs_code.svg)
+
+![Quadrant 4: Production Runtime Speed vs. Memory Efficiency](charts/pareto_speed_vs_memory.svg)
+
+![Quadrant 5: The Novelty Tax](charts/pareto_novelty_tax.svg)
 
 ### Per-Task Breakdown
 
