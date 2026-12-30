@@ -46,9 +46,9 @@ See per-driver summaries in [results/summary-codex.md](results/summary-codex.md)
 
 ### Quadrant & Pareto Frontier Plots (Up and to the Right = Better)
 
-![Quadrant 1: Code Conciseness vs. Runtime Speed](charts/pareto_code_vs_speed.svg?v=2)
+![Quadrant 1: Code Conciseness vs. Runtime Speed](charts/pareto_code_vs_speed.svg)
 
-![Quadrant 2: Token Efficiency vs. Runtime Speed](charts/pareto_tokens_vs_speed.svg?v=2)
+![Quadrant 2: Token Efficiency vs. Runtime Speed](charts/pareto_tokens_vs_speed.svg)
 
 ![Quadrant 3: Agent Tokens vs. Owned Code Size](charts/pareto_tokens_vs_code.svg)
 

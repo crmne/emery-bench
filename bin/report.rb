@@ -28,20 +28,26 @@ rows = File.readlines(LEDGER).map { |l| JSON.parse(l) }
 rows.select! { |r| r["label"] == opts[:label] } if opts[:label]
 abort "No matching runs in #{LEDGER}" if rows.empty?
 
-ARM_ORDER = %w[emery-skill rust blood ruby emery rattle].freeze
+ARM_ORDER = %w[emery-skill rust go blood typescript ruby python emery rattle].freeze
 ARM_LABELS = {
   "emery-skill" => "Emery",
   "emery" => "Emery (no skill)",
   "rust" => "Rust",
+  "go" => "Go",
   "blood" => "Blood",
+  "typescript" => "TypeScript",
   "ruby" => "Ruby",
+  "python" => "Python",
   "rattle" => "Rattle"
 }.freeze
 ARM_COLORS = {
   "emery-skill" => "#E11D48",
   "rust" => "#D97706",
+  "go" => "#06B6D4",
   "blood" => "#7C3AED",
-  "ruby" => "#0284C7",
+  "typescript" => "#2563EB",
+  "ruby" => "#DC2626",
+  "python" => "#16A34A",
   "emery" => "#FB7185",
   "rattle" => "#059669"
 }.freeze
@@ -59,7 +65,7 @@ def fmt(v, dec: 0)
 end
 
 arms = (ARM_ORDER & rows.map { |r| r["arm"] }.uniq)
-tasks = %w[logstats scheduler expr].select { |t| rows.any? { |r| r["task"] == t } }
+tasks = %w[logstats scheduler expr kvstore].select { |t| rows.any? { |r| r["task"] == t } }
 
 # Pair phase1 + phase2 per run_id for end-to-end totals
 by_run = rows.group_by { |r| r["run_id"] }
@@ -230,9 +236,13 @@ def pareto_frontier_max(points)
   non_dom.sort_by { |p| [p[:x], -p[:y]] }
 end
 
-def write_pareto_svg(path, title, subtitle, x_label, y_label, points, x_log: true, x_unit: "x", y_unit: "x")
-  w = 880
-  h = 460
+def xml_esc(str)
+  str.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;")
+end
+
+def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:, x_log: true, x_unit: "x", y_unit: "x")
+  w = 900
+  h = 490
   pad_l = 86
   pad_r = 56
   pad_t = 76
@@ -244,20 +254,26 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, x_log: tru
   ys = points.map { |p| p[:y] }
 
   if x_log
-    min_x = [xs.min * 0.8, 0.85].min
+    min_x = [xs.min * 0.78, 0.8].min
     max_x = xs.max * 1.45
     tx = ->(v) { pad_l + ((Math.log10(v) - Math.log10(min_x)) / (Math.log10(max_x) - Math.log10(min_x))) * plot_w }
-    x_ticks = [1.0, 2.0, 5.0, 10.0, 15.0].select { |v| v >= min_x && v <= max_x }
+    mid_x_val = Math.sqrt(min_x * max_x)
+    x_ticks = [1.0, 2.0, 5.0, 10.0, 15.0, 20.0].select { |v| v >= min_x && v <= max_x }
   else
-    min_x = 0.0
-    max_x = xs.max * 1.15
+    min_x = [xs.min * 0.82, 0.5].min
+    max_x = xs.max * 1.18
     tx = ->(v) { pad_l + ((v - min_x) / (max_x - min_x)) * plot_w }
-    x_ticks = 5.times.map { |i| (max_x * i / 4.0) }
+    mid_x_val = (min_x + max_x) / 2.0
+    x_ticks = 5.times.map { |i| min_x + (max_x - min_x) * i / 4.0 }
   end
 
-  min_y = 0.5
-  max_y = ys.max * 1.15
+  min_y = [ys.min * 0.82, 0.5].min
+  max_y = ys.max * 1.18
   ty = ->(v) { pad_t + plot_h - ((v - min_y) / (max_y - min_y)) * plot_h }
+  mid_y_val = (min_y + max_y) / 2.0
+
+  qx = tx.call(mid_x_val)
+  qy = ty.call(mid_y_val)
 
   frontier = pareto_frontier_max(points)
   frontier_arms = frontier.map { |p| p[:arm] }
@@ -265,47 +281,48 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, x_log: tru
   svg = []
   svg << %(<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 #{w} #{h}" width="#{w}" height="#{h}" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #ffffff;">)
   svg << %(<rect width="#{w}" height="#{h}" fill="#ffffff" rx="8"/>)
-  svg << %(<text x="#{pad_l}" y="32" font-size="20" font-weight="700" fill="#0f172a">#{title}</text>)
-  svg << %(<text x="#{pad_l}" y="52" font-size="13" fill="#475569">#{subtitle}</text>)
+  svg << %(<text x="#{pad_l}" y="32" font-size="20" font-weight="700" fill="#0f172a">#{xml_esc(title)}</text>)
+  svg << %(<text x="#{pad_l}" y="52" font-size="13" fill="#475569">#{xml_esc(subtitle)}</text>)
 
-  # Plot area & top-right ideal callout
+  # Plot area & subtle green tint on Top-Right Sweet Spot quadrant
   svg << %(<rect x="#{pad_l}" y="#{pad_t}" width="#{plot_w}" height="#{plot_h}" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>)
-  svg << %(<text x="#{pad_l + plot_w - 12}" y="#{pad_t + 22}" text-anchor="end" font-size="12" font-weight="600" fill="#059669">Ideal: faster &amp; higher efficiency ↗</text>)
+  svg << %(<rect x="#{qx.round(1)}" y="#{pad_t}" width="#{(pad_l + plot_w - qx).round(1)}" height="#{(qy - pad_t).round(1)}" fill="#ecfdf5" fill-opacity="0.7"/>)
 
-  # Horizontal grid lines (Y)
+  # Grid lines (Y)
   5.times do |i|
     frac = i / 4.0
     val = min_y + (max_y - min_y) * frac
     y = ty.call(val)
     svg << %(<line x1="#{pad_l}" y1="#{y.round(1)}" x2="#{pad_l + plot_w}" y2="#{y.round(1)}" stroke="#e2e8f0" stroke-width="1"/>)
-    svg << %(<text x="#{pad_l - 10}" y="#{(y + 4).round(1)}" text-anchor="end" font-size="11" fill="#64748b">#{format('%.2f', val)}#{y_unit}</text>)
+    svg << %(<text x="#{pad_l - 10}" y="#{(y + 4).round(1)}" text-anchor="end" font-size="11" fill="#64748b">#{format('%.2f', val)}#{xml_esc(y_unit)}</text>)
   end
 
-  # Vertical grid lines (X)
+  # Grid lines (X)
   x_ticks.each do |val|
     x = tx.call(val)
     svg << %(<line x1="#{x.round(1)}" y1="#{pad_t}" x2="#{x.round(1)}" y2="#{pad_t + plot_h}" stroke="#e2e8f0" stroke-width="1"/>)
-    lbl = val == val.round ? val.round.to_s : format("%.1f", val)
-    svg << %(<text x="#{x.round(1)}" y="#{pad_t + plot_h + 20}" text-anchor="middle" font-size="11" fill="#64748b">#{lbl}#{x_unit}</text>)
+    lbl = (val - val.round).abs < 0.05 ? val.round.to_s : format("%.1f", val)
+    svg << %(<text x="#{x.round(1)}" y="#{pad_t + plot_h + 20}" text-anchor="middle" font-size="11" fill="#64748b">#{lbl}#{xml_esc(x_unit)}</text>)
   end
 
+  # Quadrant divider crosshairs
+  svg << %(<line x1="#{qx.round(1)}" y1="#{pad_t}" x2="#{qx.round(1)}" y2="#{pad_t + plot_h}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,4"/>)
+  svg << %(<line x1="#{pad_l}" y1="#{qy.round(1)}" x2="#{pad_l + plot_w}" y2="#{qy.round(1)}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,4"/>)
+
+  # Quadrant corner labels
+  svg << %(<text x="#{pad_l + 12}" y="#{pad_t + 20}" font-size="11" font-weight="600" fill="#64748b">#{xml_esc(quadrants[:tl])}</text>)
+  svg << %(<text x="#{pad_l + plot_w - 12}" y="#{pad_t + 20}" text-anchor="end" font-size="12" font-weight="700" fill="#047857">#{xml_esc(quadrants[:tr])} ↗</text>)
+  svg << %(<text x="#{pad_l + 12}" y="#{pad_t + plot_h - 10}" font-size="11" font-weight="600" fill="#94a3b8">#{xml_esc(quadrants[:bl])}</text>)
+  svg << %(<text x="#{pad_l + plot_w - 12}" y="#{pad_t + plot_h - 10}" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">#{xml_esc(quadrants[:br])}</text>)
+
   # Axis titles
-  svg << %(<text x="#{(pad_l + plot_w / 2.0).round(1)}" y="#{h - 18}" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">#{x_label}</text>)
-  svg << %(<text x="22" y="#{(pad_t + plot_h / 2.0).round(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b" transform="rotate(-90 22 #{(pad_t + plot_h / 2.0).round(1)})">#{y_label}</text>)
+  svg << %(<text x="#{(pad_l + plot_w / 2.0).round(1)}" y="#{h - 18}" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">#{xml_esc(x_label)}</text>)
+  svg << %(<text x="22" y="#{(pad_t + plot_h / 2.0).round(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b" transform="rotate(-90 22 #{(pad_t + plot_h / 2.0).round(1)})">#{xml_esc(y_label)}</text>)
 
-  # Shaded dominated region below and to the left of Pareto frontier
+  # Pareto frontier polyline
   if frontier.size >= 2
-    poly_pts = frontier.map { |p| "#{tx.call(p[:x]).round(1)},#{ty.call(p[:y]).round(1)}" }
-    last_x = tx.call(frontier.last[:x]).round(1)
-    first_y = ty.call(frontier.first[:y]).round(1)
-    poly_pts << "#{last_x},#{(pad_t + plot_h).round(1)}"
-    poly_pts << "#{pad_l},#{(pad_t + plot_h).round(1)}"
-    poly_pts << "#{pad_l},#{first_y}"
-    svg << %(<polygon points="#{poly_pts.join(' ')}" fill="#94a3b8" fill-opacity="0.09"/>)
-
     line_pts = frontier.map { |p| "#{tx.call(p[:x]).round(1)},#{ty.call(p[:y]).round(1)}" }.join(" ")
     svg << %(<polyline points="#{line_pts}" fill="none" stroke="#0f172a" stroke-width="2" stroke-dasharray="6,4"/>)
-    # Place frontier label along the top segment between Ruby and Emery
     p0 = frontier[0]
     p1 = frontier[1]
     mx = (tx.call(p0[:x]) + tx.call(p1[:x])) / 2.0
@@ -313,12 +330,15 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, x_log: tru
     svg << %(<text x="#{mx.round(1)}" y="#{my.round(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Pareto frontier</text>)
   end
 
-  # Plot points with clean non-overlapping label offsets
+  # Plot points with non-overlapping label offsets
   offsets = {
-    "ruby" => [14, -10],
+    "ruby" => [14, -12],
+    "python" => [14, 18],
+    "typescript" => [14, -12],
+    "go" => [-14, -16],
     "emery-skill" => [-14, -14],
-    "blood" => [-14, 18],
-    "rust" => [14, 6]
+    "blood" => [-14, 20],
+    "rust" => [14, 8]
   }
   points.each do |p|
     cx = tx.call(p[:x])
@@ -332,6 +352,12 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, x_log: tru
     end
 
     dx, dy = offsets[p[:arm]] || [12, -10]
+    # Keep labels inside plot box
+    if cx + dx > pad_l + plot_w - 90 && dx > 0
+      dx = -14
+    elsif cx + dx < pad_l + 90 && dx < 0
+      dx = 14
+    end
     anchor = dx < 0 ? "end" : "start"
     tag = on_f ? "" : " (dominated)"
     svg << %(<text x="#{(cx + dx).round(1)}" y="#{(cy + dy).round(1)}" text-anchor="#{anchor}" font-size="13" font-weight="700" fill="#0f172a">#{ARM_LABELS[p[:arm]]}#{tag}</text>)
@@ -358,6 +384,9 @@ if opts[:charts]
 
   rust_sloc = overall_stats.dig("rust", :sloc).to_f
   rust_out = overall_stats.dig("rust", :out).to_f
+  ruby_rss = overall_stats.dig("ruby", :rss).to_f
+  blood_in = overall_stats.dig("blood", :inp).to_f
+  blood_sec = overall_stats.dig("blood", :sec).to_f
 
   pareto_code_pts = arms.map do |arm|
     next unless geomean_speedup[arm] && overall_stats.dig(arm, :sloc) && rust_sloc > 0
@@ -373,24 +402,79 @@ if opts[:charts]
     { arm: arm, x: geomean_speedup[arm], y: eff, detail: "#{format('%.1fx', geomean_speedup[arm])} speed, #{fmt(out_t)} tok" }
   end.compact
 
+  pareto_ergo_pts = arms.map do |arm|
+    next unless overall_stats.dig(arm, :sloc) && overall_stats.dig(arm, :out) && rust_sloc > 0 && rust_out > 0
+    sloc = overall_stats[arm][:sloc]
+    out_t = overall_stats[arm][:out]
+    { arm: arm, x: rust_sloc / sloc.to_f, y: rust_out / out_t.to_f, detail: "#{sloc.round} SLOC, #{fmt(out_t)} tok" }
+  end.compact
+
+  pareto_prod_pts = arms.map do |arm|
+    next unless geomean_speedup[arm] && overall_stats.dig(arm, :rss) && ruby_rss > 0
+    rss = overall_stats[arm][:rss]
+    { arm: arm, x: geomean_speedup[arm], y: ruby_rss / rss.to_f, detail: "#{format('%.1fx', geomean_speedup[arm])} speed, #{format('%.1f', rss)} MB" }
+  end.compact
+
+  pareto_novelty_pts = arms.map do |arm|
+    next unless overall_stats.dig(arm, :sec) && overall_stats.dig(arm, :inp) && blood_sec > 0 && blood_in > 0
+    sec = overall_stats[arm][:sec]
+    inp = overall_stats[arm][:inp]
+    { arm: arm, x: blood_sec / sec.to_f, y: blood_in / inp.to_f, detail: "#{sec.round}s, #{(inp / 1000.0).round}k in tok" }
+  end.compact
+
   write_pareto_svg(
     File.join(CHARTS_DIR, "pareto_code_vs_speed.svg"),
-    "Pareto Frontier: Code Conciseness vs. Runtime Speed",
-    "Geometric-mean speedup over Ruby (log X) vs. code conciseness relative to Rust (Y, 96 sessions)",
+    "Quadrant 1: Code Conciseness vs. Runtime Speed",
+    "Runtime speedup over Ruby (log X) vs. code conciseness relative to Rust (Y, #{rows.size} sessions)",
     "Runtime Speedup vs. Ruby (higher = faster, log scale)",
     "Code Conciseness vs. Rust (Rust SLOC / Owned SLOC)",
     pareto_code_pts,
+    quadrants: { tl: "Concise but Slow", tr: "Fast & Concise (Sweet Spot)", bl: "Slow & Verbose", br: "Fast but Verbose" },
     x_log: true, x_unit: "x", y_unit: "x"
   )
 
   write_pareto_svg(
     File.join(CHARTS_DIR, "pareto_tokens_vs_speed.svg"),
-    "Pareto Frontier: Token Efficiency vs. Runtime Speed",
-    "Geometric-mean speedup over Ruby (log X) vs. output token efficiency relative to Rust (Y, 96 sessions)",
+    "Quadrant 2: Token Efficiency vs. Runtime Speed",
+    "Runtime speedup over Ruby (log X) vs. output token efficiency relative to Rust (Y, #{rows.size} sessions)",
     "Runtime Speedup vs. Ruby (higher = faster, log scale)",
     "Output Token Efficiency vs. Rust (higher = fewer tokens)",
     pareto_tok_pts,
+    quadrants: { tl: "Cheap to Generate, Slow to Run", tr: "Fast & Token-Efficient", bl: "Expensive & Slow", br: "Fast but Token-Heavy" },
     x_log: true, x_unit: "x", y_unit: "x"
+  )
+
+  write_pareto_svg(
+    File.join(CHARTS_DIR, "pareto_tokens_vs_code.svg"),
+    "Quadrant 3: Agent Tokens vs. Owned Code Size",
+    "Code conciseness vs. Rust (X) vs. output token efficiency vs. Rust (Y, #{rows.size} sessions)",
+    "Code Conciseness vs. Rust (Rust SLOC / Owned SLOC)",
+    "Output Token Efficiency vs. Rust (higher = fewer tokens)",
+    pareto_ergo_pts,
+    quadrants: { tl: "Cheap to Write, Larger Code", tr: "Small Code & Few Tokens", bl: "Verbose & Token-Heavy", br: "Small Code, Token-Heavy" },
+    x_log: false, x_unit: "x", y_unit: "x"
+  )
+
+  write_pareto_svg(
+    File.join(CHARTS_DIR, "pareto_speed_vs_memory.svg"),
+    "Quadrant 4: Production Runtime Speed vs. Memory Efficiency",
+    "Runtime speedup over Ruby (log X) vs. peak RSS efficiency over Ruby (Y, #{rows.size} sessions)",
+    "Runtime Speedup vs. Ruby (higher = faster, log scale)",
+    "Memory Efficiency vs. Ruby (Ruby RSS / Peak RSS)",
+    pareto_prod_pts,
+    quadrants: { tl: "Lean Memory, Slower", tr: "Fast & Lean (Zero-Cost Native)", bl: "Heavy Runtime (VM / GC)", br: "Fast but Memory-Heavy" },
+    x_log: true, x_unit: "x", y_unit: "x"
+  )
+
+  write_pareto_svg(
+    File.join(CHARTS_DIR, "pareto_novelty_tax.svg"),
+    "Quadrant 5: The Novelty Tax (Agent Turnaround vs. Input Tokens)",
+    "Agent completion speed vs. Blood (X) vs. input token efficiency vs. Blood (Y, #{rows.size} sessions)",
+    "Agent Turnaround Speed vs. Blood (higher = faster)",
+    "Input Token Efficiency vs. Blood (higher = lower context tax)",
+    pareto_novelty_pts,
+    quadrants: { tl: "Low Context Tax, Slower Loop", tr: "Zero/Low Novelty Tax", bl: "High Novelty Tax", br: "Fast Loop, High Context Tax" },
+    x_log: false, x_unit: "x", y_unit: "x"
   )
 
   write_grouped_bar_svg(
