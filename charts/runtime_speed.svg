@@ -24,8 +24,8 @@
 <text x="60" y="168.7" text-anchor="end" font-size="11" fill="#64748b">99.9ms</text>
 <line x1="70" y1="78.0" x2="850" y2="78.0" stroke="#e2e8f0" stroke-width="1"/>
 <text x="60" y="82.0" text-anchor="end" font-size="11" fill="#64748b">149.8ms</text>
-<rect x="106.4" y="321.2" width="19.9" height="16.8" rx="3" fill="#E11D48"/>
-<text x="116.3" y="315.2" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">9.7ms</text>
+<rect x="106.4" y="320.5" width="19.9" height="17.5" rx="3" fill="#E11D48"/>
+<text x="116.3" y="314.5" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">10.1ms</text>
 <rect x="134.3" y="319.2" width="19.9" height="18.8" rx="3" fill="#D97706"/>
 <text x="144.2" y="313.2" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">10.8ms</text>
 <rect x="162.2" y="316.5" width="19.9" height="21.5" rx="3" fill="#06B6D4"/>
@@ -39,8 +39,8 @@
 <rect x="273.7" y="206.0" width="19.9" height="132.0" rx="3" fill="#16A34A"/>
 <text x="283.7" y="200.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">76.1ms</text>
 <text x="200.0" y="376" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">logstats</text>
-<rect x="366.4" y="334.7" width="19.9" height="3.3" rx="3" fill="#E11D48"/>
-<text x="376.3" y="328.7" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">1.9ms</text>
+<rect x="366.4" y="334.1" width="19.9" height="3.9" rx="3" fill="#E11D48"/>
+<text x="376.3" y="328.1" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">2.2ms</text>
 <rect x="394.3" y="335.0" width="19.9" height="3.0" rx="3" fill="#D97706"/>
 <text x="404.2" y="329.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">1.7ms</text>
 <rect x="422.2" y="331.6" width="19.9" height="6.4" rx="3" fill="#06B6D4"/>
@@ -54,8 +54,8 @@
 <rect x="533.7" y="261.2" width="19.9" height="76.8" rx="3" fill="#16A34A"/>
 <text x="543.7" y="255.2" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">44.3ms</text>
 <text x="460.0" y="376" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">scheduler</text>
-<rect x="626.4" y="327.6" width="19.9" height="10.4" rx="3" fill="#E11D48"/>
-<text x="636.3" y="321.6" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">6.0ms</text>
+<rect x="626.4" y="327.3" width="19.9" height="10.7" rx="3" fill="#E11D48"/>
+<text x="636.3" y="321.3" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">6.1ms</text>
 <rect x="654.3" y="326.0" width="19.9" height="12.0" rx="3" fill="#D97706"/>
 <text x="664.2" y="320.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">6.9ms</text>
 <rect x="682.2" y="325.5" width="19.9" height="12.5" rx="3" fill="#06B6D4"/>
