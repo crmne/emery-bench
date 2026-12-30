@@ -85,7 +85,7 @@ def measure_owned_code(workspace, arm_cfg)
   bytes = 0
   sloc = 0
   lex_tokens = 0
-  comment = (arm_cfg["extension"] == ".ey" || arm_cfg["extension"] == ".rb") ? "#" : "//"
+  comment = %w[.ey .rb .py].include?(arm_cfg["extension"]) ? "#" : "//"
 
   files.each do |f|
     txt = File.read(f)
@@ -123,7 +123,7 @@ def parse_stream_usage(stream_path, driver)
           if blk["type"] == "tool_use"
             usage[:tool_calls] += 1
             cmd = blk.dig("input", "command").to_s
-            usage[:compile_attempts] += 1 if cmd.match?(/\b(rustc|cargo|emery|blood|bazel|ruby\s+-c)\b/)
+            usage[:compile_attempts] += 1 if cmd.match?(/\b(rustc|cargo|emery|blood|bazel|go\s+build|bun\s+build|ruby\s+-c|py_compile)\b/)
           end
         end
       elsif ev["type"] == "user" && ev.dig("message", "content").is_a?(Array)
@@ -147,7 +147,7 @@ def parse_stream_usage(stream_path, driver)
         if item["type"] == "command_execution"
           usage[:tool_calls] += 1
           cmd = item["command"].to_s
-          if cmd.match?(/\b(rustc|cargo|emery|blood|bazel|ruby\s+-c)\b/)
+          if cmd.match?(/\b(rustc|cargo|emery|blood|bazel|go\s+build|bun\s+build|ruby\s+-c|py_compile)\b/)
             usage[:compile_attempts] += 1
             usage[:compile_failures] += 1 if item["exit_code"].to_i != 0
           end
@@ -242,6 +242,8 @@ def prepare_workspace(workspace, arm_name, arm_cfg)
           entry: "app.main"
       }
     BLOOD
+  elsif arm_name == "go"
+    File.write(File.join(workspace, "go.mod"), "module app\n\ngo 1.24\n")
   end
 
   skill_meta

@@ -60,6 +60,48 @@ ruby:
     Write your solution in Ruby in `main.rb` using the standard library only.
     Test locally with `ruby main.rb ...`.
 
+python:
+  label: "Python"
+  extension: ".py"
+  entry_file: "main.py"
+  skill: null
+  version_cmd: "python3 --version"
+  build_cmd: "python3 -m py_compile main.py"
+  run_cmd: "python3 main.py"
+  owned_globs: ["**/*.py"]
+  ignore_globs: ["__pycache__/**"]
+  prompt_note: |
+    Write your solution in Python 3 in `main.py` using the standard library only.
+    Test locally with `python3 main.py ...`.
+
+go:
+  label: "Go"
+  extension: ".go"
+  entry_file: "main.go"
+  skill: null
+  version_cmd: "go version"
+  build_cmd: "go build -o solution ."
+  run_cmd: "./solution"
+  owned_globs: ["**/*.go"]
+  ignore_globs: []
+  prompt_note: |
+    Write your solution in Go in `main.go` (`go.mod` is already initialized as `module app`). Use the standard library only.
+    Compile and test locally with `go build -o solution .` and `./solution ...`.
+
+typescript:
+  label: "TypeScript (Bun)"
+  extension: ".ts"
+  entry_file: "main.ts"
+  skill: null
+  version_cmd: "bun --version"
+  build_cmd: "bun build main.ts --outfile solution.js --target bun"
+  run_cmd: "bun run solution.js"
+  owned_globs: ["**/*.ts"]
+  ignore_globs: ["solution.js", "node_modules/**"]
+  prompt_note: |
+    Write your solution in TypeScript in `main.ts` using Bun/Node built-in APIs only (no external packages).
+    Test locally with `bun run main.ts ...`.
+
 blood:
   label: "Blood + skill"
   extension: ".blood"

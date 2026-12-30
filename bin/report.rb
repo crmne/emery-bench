@@ -342,6 +342,23 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:
     svg << %(<text x="#{mx.round(1)}" y="#{my.round(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Pareto frontier</text>)
   end
 
+  # Draw subtle min..max range whiskers behind each dot if provided
+  points.each do |p|
+    cx = tx.call(p[:x])
+    cy = ty.call(p[:y])
+    col = ARM_COLORS[p[:arm]] || "#64748b"
+    if p[:x_min] && p[:x_max] && p[:x_min] > 0 && p[:x_max] > 0
+      x1 = tx.call(p[:x_min]).clamp(pad_l, pad_l + plot_w)
+      x2 = tx.call(p[:x_max]).clamp(pad_l, pad_l + plot_w)
+      svg << %(<line x1="#{x1.round(1)}" y1="#{cy.round(1)}" x2="#{x2.round(1)}" y2="#{cy.round(1)}" stroke="#{col}" stroke-width="2" stroke-opacity="0.28"/>)
+    end
+    if p[:y_min] && p[:y_max]
+      y1 = ty.call(p[:y_min]).clamp(pad_t, pad_t + plot_h)
+      y2 = ty.call(p[:y_max]).clamp(pad_t, pad_t + plot_h)
+      svg << %(<line x1="#{cx.round(1)}" y1="#{y1.round(1)}" x2="#{cx.round(1)}" y2="#{y2.round(1)}" stroke="#{col}" stroke-width="2" stroke-opacity="0.28"/>)
+    end
+  end
+
   # Plot points with clean label placement
   offsets = {
     "ruby" => [14, -12],
@@ -380,45 +397,71 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:
 end
 
 if opts[:charts]
-  # Only include tasks where EVERY arm has a valid measurement (never mix 3-task and 4-task averages!)
+  # Geometric-mean runtime in real milliseconds across complete tasks, plus min..max across blocks
   complete_tasks = tasks.select { |t| arms.all? { |a| (task_stats.dig([t, a], :ms) || 0) > 0 } }
   geomean_ms = {}
+  geomean_ms_range = {}
   arms.each do |arm|
     vals = complete_tasks.map { |t| task_stats.dig([t, arm], :ms) }.compact.select { |v| v > 0 }
     next if vals.empty?
     geomean_ms[arm] = Math.exp(vals.map { |v| Math.log(v) }.sum / vals.size)
+    # Per-task best and worst run geometric means (shows full observed speed envelope without cherry-picking)
+    mins = complete_tasks.map { |t| run_totals.select { |r| r[:task] == t && r[:arm] == arm && r[:p2_pass] }.map { |r| r[:run_ms] }.compact.min }.compact
+    maxs = complete_tasks.map { |t| run_totals.select { |r| r[:task] == t && r[:arm] == arm && r[:p2_pass] }.map { |r| r[:run_ms] }.compact.max }.compact
+    if mins.size == complete_tasks.size && maxs.size == complete_tasks.size
+      geomean_ms_range[arm] = [
+        Math.exp(mins.map { |v| Math.log(v) }.sum / mins.size),
+        Math.exp(maxs.map { |v| Math.log(v) }.sum / maxs.size)
+      ]
+    end
   end
+
+  arm_range = ->(arm, field) {
+    vs = run_totals.select { |r| r[:arm] == arm && r[:p2_pass] }.map { |r| r[field] }.compact.sort
+    return [nil, nil] if vs.size < 2
+    [vs[vs.size / 4], vs[(vs.size * 3) / 4]] # IQR (25th..75th percentile)
+  }
 
   pareto_code_pts = arms.map do |arm|
     next unless geomean_ms[arm] && overall_stats.dig(arm, :sloc)
     sloc = overall_stats[arm][:sloc]
-    { arm: arm, x: geomean_ms[arm], y: sloc.to_f, detail: "#{format('%.1f', geomean_ms[arm])} ms, #{sloc.round} SLOC" }
+    xm, xM = geomean_ms_range[arm] || [nil, nil]
+    ym, yM = arm_range.call(arm, :final_sloc)
+    { arm: arm, x: geomean_ms[arm], y: sloc.to_f, x_min: xm, x_max: xM, y_min: ym, y_max: yM, detail: "#{format('%.1f', geomean_ms[arm])} ms, #{sloc.round} SLOC" }
   end.compact
 
   pareto_tok_pts = arms.map do |arm|
     next unless geomean_ms[arm] && overall_stats.dig(arm, :out)
     out_t = overall_stats[arm][:out]
-    { arm: arm, x: geomean_ms[arm], y: out_t.to_f, detail: "#{format('%.1f', geomean_ms[arm])} ms, #{fmt(out_t)} tok" }
+    xm, xM = geomean_ms_range[arm] || [nil, nil]
+    ym, yM = arm_range.call(arm, :total_out)
+    { arm: arm, x: geomean_ms[arm], y: out_t.to_f, x_min: xm, x_max: xM, y_min: ym, y_max: yM, detail: "#{format('%.1f', geomean_ms[arm])} ms, #{fmt(out_t)} tok" }
   end.compact
 
   pareto_ergo_pts = arms.map do |arm|
     next unless overall_stats.dig(arm, :sloc) && overall_stats.dig(arm, :out)
     sloc = overall_stats[arm][:sloc]
     out_t = overall_stats[arm][:out]
-    { arm: arm, x: sloc.to_f, y: out_t.to_f, detail: "#{sloc.round} SLOC, #{fmt(out_t)} tok" }
+    xm, xM = arm_range.call(arm, :final_sloc)
+    ym, yM = arm_range.call(arm, :total_out)
+    { arm: arm, x: sloc.to_f, y: out_t.to_f, x_min: xm, x_max: xM, y_min: ym, y_max: yM, detail: "#{sloc.round} SLOC, #{fmt(out_t)} tok" }
   end.compact
 
   pareto_prod_pts = arms.map do |arm|
     next unless geomean_ms[arm] && overall_stats.dig(arm, :rss)
     rss = overall_stats[arm][:rss]
-    { arm: arm, x: geomean_ms[arm], y: rss.to_f, detail: "#{format('%.1f', geomean_ms[arm])} ms, #{format('%.1f', rss)} MB" }
+    xm, xM = geomean_ms_range[arm] || [nil, nil]
+    ym, yM = arm_range.call(arm, :rss_mb)
+    { arm: arm, x: geomean_ms[arm], y: rss.to_f, x_min: xm, x_max: xM, y_min: ym, y_max: yM, detail: "#{format('%.1f', geomean_ms[arm])} ms, #{format('%.1f', rss)} MB" }
   end.compact
 
   pareto_novelty_pts = arms.map do |arm|
     next unless overall_stats.dig(arm, :sec) && overall_stats.dig(arm, :inp)
     sec = overall_stats[arm][:sec]
     inp = overall_stats[arm][:inp]
-    { arm: arm, x: sec.to_f, y: inp.to_f, detail: "#{sec.round}s, #{(inp / 1000.0).round}k in tok" }
+    xm, xM = arm_range.call(arm, :total_sec)
+    ym, yM = arm_range.call(arm, :total_in)
+    { arm: arm, x: sec.to_f, y: inp.to_f, x_min: xm, x_max: xM, y_min: ym, y_max: yM, detail: "#{sec.round}s, #{(inp / 1000.0).round}k in tok" }
   end.compact
 
   write_pareto_svg(
