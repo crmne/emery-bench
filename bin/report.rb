@@ -221,16 +221,16 @@ def write_grouped_bar_svg(path, title, subtitle, tasks, arms, values_map, unit: 
   File.write(path, svg.join("\n") + "\n")
 end
 
-def pareto_frontier(points)
-  # Lower x and lower y are both better.
-  # A point is non-dominated if no other point has x <= px and y <= py with at least one strict <.
+def pareto_frontier_max(points)
+  # Higher x and higher y are both better (up and to the right).
+  # A point is non-dominated if no other point has x >= px and y >= py with at least one strict >.
   non_dom = points.select do |p|
-    points.none? { |q| q != p && q[:x] <= p[:x] && q[:y] <= p[:y] && (q[:x] < p[:x] || q[:y] < p[:y]) }
+    points.none? { |q| q != p && q[:x] >= p[:x] && q[:y] >= p[:y] && (q[:x] > p[:x] || q[:y] > p[:y]) }
   end
   non_dom.sort_by { |p| [p[:x], -p[:y]] }
 end
 
-def write_pareto_svg(path, title, subtitle, x_label, y_label, points, x_log: true, x_unit: "x", y_unit: "", y_dec: 0)
+def write_pareto_svg(path, title, subtitle, x_label, y_label, points, x_log: true, x_unit: "x", y_unit: "x")
   w = 880
   h = 460
   pad_l = 86
@@ -244,8 +244,8 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, x_log: tru
   ys = points.map { |p| p[:y] }
 
   if x_log
-    min_x = [xs.min * 0.8, 0.8].min
-    max_x = xs.max * 1.35
+    min_x = [xs.min * 0.8, 0.85].min
+    max_x = xs.max * 1.45
     tx = ->(v) { pad_l + ((Math.log10(v) - Math.log10(min_x)) / (Math.log10(max_x) - Math.log10(min_x))) * plot_w }
     x_ticks = [1.0, 2.0, 5.0, 10.0, 15.0].select { |v| v >= min_x && v <= max_x }
   else
@@ -255,11 +255,11 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, x_log: tru
     x_ticks = 5.times.map { |i| (max_x * i / 4.0) }
   end
 
-  min_y = 0.0
-  max_y = ys.max * 1.18
+  min_y = 0.5
+  max_y = ys.max * 1.15
   ty = ->(v) { pad_t + plot_h - ((v - min_y) / (max_y - min_y)) * plot_h }
 
-  frontier = pareto_frontier(points)
+  frontier = pareto_frontier_max(points)
   frontier_arms = frontier.map { |p| p[:arm] }
 
   svg = []
@@ -268,9 +268,9 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, x_log: tru
   svg << %(<text x="#{pad_l}" y="32" font-size="20" font-weight="700" fill="#0f172a">#{title}</text>)
   svg << %(<text x="#{pad_l}" y="52" font-size="13" fill="#475569">#{subtitle}</text>)
 
-  # Ideal corner highlight (bottom-left)
+  # Plot area & top-right ideal callout
   svg << %(<rect x="#{pad_l}" y="#{pad_t}" width="#{plot_w}" height="#{plot_h}" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>)
-  svg << %(<text x="#{pad_l + 12}" y="#{pad_t + plot_h - 12}" font-size="12" font-weight="600" fill="#059669">↙ Ideal: faster runtime &amp; lower #{y_label.downcase}</text>)
+  svg << %(<text x="#{pad_l + plot_w - 12}" y="#{pad_t + 22}" text-anchor="end" font-size="12" font-weight="600" fill="#059669">Ideal: faster &amp; higher efficiency ↗</text>)
 
   # Horizontal grid lines (Y)
   5.times do |i|
@@ -278,8 +278,7 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, x_log: tru
     val = min_y + (max_y - min_y) * frac
     y = ty.call(val)
     svg << %(<line x1="#{pad_l}" y1="#{y.round(1)}" x2="#{pad_l + plot_w}" y2="#{y.round(1)}" stroke="#e2e8f0" stroke-width="1"/>)
-    lbl = y_dec.zero? ? val.round.to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse : format("%.#{y_dec}f", val)
-    svg << %(<text x="#{pad_l - 10}" y="#{(y + 4).round(1)}" text-anchor="end" font-size="11" fill="#64748b">#{lbl}#{y_unit}</text>)
+    svg << %(<text x="#{pad_l - 10}" y="#{(y + 4).round(1)}" text-anchor="end" font-size="11" fill="#64748b">#{format('%.2f', val)}#{y_unit}</text>)
   end
 
   # Vertical grid lines (X)
@@ -294,29 +293,32 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, x_log: tru
   svg << %(<text x="#{(pad_l + plot_w / 2.0).round(1)}" y="#{h - 18}" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">#{x_label}</text>)
   svg << %(<text x="22" y="#{(pad_t + plot_h / 2.0).round(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b" transform="rotate(-90 22 #{(pad_t + plot_h / 2.0).round(1)})">#{y_label}</text>)
 
-  # Shaded dominated region above/right of Pareto frontier
+  # Shaded dominated region below and to the left of Pareto frontier
   if frontier.size >= 2
     poly_pts = frontier.map { |p| "#{tx.call(p[:x]).round(1)},#{ty.call(p[:y]).round(1)}" }
-    # Extend horizontally right from last frontier point, up to top-right, left to first frontier x, down to first frontier point
-    first_x = tx.call(frontier.first[:x]).round(1)
-    last_y = ty.call(frontier.last[:y]).round(1)
-    poly_pts << "#{(pad_l + plot_w).round(1)},#{last_y}"
-    poly_pts << "#{(pad_l + plot_w).round(1)},#{pad_t}"
-    poly_pts << "#{first_x},#{pad_t}"
-    svg << %(<polygon points="#{poly_pts.join(' ')}" fill="#94a3b8" fill-opacity="0.08"/>)
+    last_x = tx.call(frontier.last[:x]).round(1)
+    first_y = ty.call(frontier.first[:y]).round(1)
+    poly_pts << "#{last_x},#{(pad_t + plot_h).round(1)}"
+    poly_pts << "#{pad_l},#{(pad_t + plot_h).round(1)}"
+    poly_pts << "#{pad_l},#{first_y}"
+    svg << %(<polygon points="#{poly_pts.join(' ')}" fill="#94a3b8" fill-opacity="0.09"/>)
 
     line_pts = frontier.map { |p| "#{tx.call(p[:x]).round(1)},#{ty.call(p[:y]).round(1)}" }.join(" ")
     svg << %(<polyline points="#{line_pts}" fill="none" stroke="#0f172a" stroke-width="2" stroke-dasharray="6,4"/>)
-    mid_p = frontier[frontier.size / 2]
-    svg << %(<text x="#{(tx.call(mid_p[:x]) + 90).round(1)}" y="#{(ty.call(mid_p[:y]) - 18).round(1)}" font-size="11" font-weight="600" fill="#334155">Pareto frontier</text>)
+    # Place frontier label along the top segment between Ruby and Emery
+    p0 = frontier[0]
+    p1 = frontier[1]
+    mx = (tx.call(p0[:x]) + tx.call(p1[:x])) / 2.0
+    my = (ty.call(p0[:y]) + ty.call(p1[:y])) / 2.0 - 12
+    svg << %(<text x="#{mx.round(1)}" y="#{my.round(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Pareto frontier</text>)
   end
 
-  # Plot points with smart non-overlapping label offsets
+  # Plot points with clean non-overlapping label offsets
   offsets = {
-    "emery-skill" => [14, 18],
-    "rust" => [-14, -4],
-    "blood" => [14, -14],
-    "ruby" => [-14, -16]
+    "ruby" => [14, -10],
+    "emery-skill" => [-14, -14],
+    "blood" => [-14, 18],
+    "rust" => [14, 6]
   }
   points.each do |p|
     cx = tx.call(p[:x])
@@ -331,11 +333,9 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, x_log: tru
 
     dx, dy = offsets[p[:arm]] || [12, -10]
     anchor = dx < 0 ? "end" : "start"
-    x_str = format("%.2f%s", p[:x], x_unit)
-    y_str = y_dec.zero? ? p[:y].round.to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse : format("%.#{y_dec}f", p[:y])
     tag = on_f ? "" : " (dominated)"
     svg << %(<text x="#{(cx + dx).round(1)}" y="#{(cy + dy).round(1)}" text-anchor="#{anchor}" font-size="13" font-weight="700" fill="#0f172a">#{ARM_LABELS[p[:arm]]}#{tag}</text>)
-    svg << %(<text x="#{(cx + dx).round(1)}" y="#{(cy + dy + 15).round(1)}" text-anchor="#{anchor}" font-size="11" fill="#475569">#{x_str}, #{y_str}#{y_unit}</text>)
+    svg << %(<text x="#{(cx + dx).round(1)}" y="#{(cy + dy + 15).round(1)}" text-anchor="#{anchor}" font-size="11" fill="#475569">#{p[:detail]}</text>)
   end
 
   svg << %(</svg>)
@@ -344,46 +344,53 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, x_log: tru
 end
 
 if opts[:charts]
-  # Compute normalized runtime slowdown (geometric mean across tasks vs fastest arm per task)
-  geomean_speed = {}
+  # Compute runtime speedup vs Ruby (geometric mean across tasks; higher = faster = right)
+  geomean_speedup = {}
   arms.each do |arm|
     ratios = tasks.map do |task|
-      best_ms = arms.map { |a| task_stats.dig([task, a], :ms) }.compact.min
+      ruby_ms = task_stats.dig([task, "ruby"], :ms)
       arm_ms = task_stats.dig([task, arm], :ms)
-      (best_ms && arm_ms && best_ms > 0) ? (arm_ms / best_ms) : nil
+      (ruby_ms && arm_ms && arm_ms > 0) ? (ruby_ms / arm_ms) : nil
     end.compact
     next if ratios.empty?
-    geomean_speed[arm] = Math.exp(ratios.map { |r| Math.log(r) }.sum / ratios.size)
+    geomean_speedup[arm] = Math.exp(ratios.map { |r| Math.log(r) }.sum / ratios.size)
   end
 
+  rust_sloc = overall_stats.dig("rust", :sloc).to_f
+  rust_out = overall_stats.dig("rust", :out).to_f
+
   pareto_code_pts = arms.map do |arm|
-    next unless geomean_speed[arm] && overall_stats.dig(arm, :sloc)
-    { arm: arm, x: geomean_speed[arm], y: overall_stats[arm][:sloc].to_f }
+    next unless geomean_speedup[arm] && overall_stats.dig(arm, :sloc) && rust_sloc > 0
+    sloc = overall_stats[arm][:sloc]
+    eff = rust_sloc / sloc.to_f
+    { arm: arm, x: geomean_speedup[arm], y: eff, detail: "#{format('%.1fx', geomean_speedup[arm])} speed, #{sloc.round} SLOC" }
   end.compact
 
   pareto_tok_pts = arms.map do |arm|
-    next unless geomean_speed[arm] && overall_stats.dig(arm, :out)
-    { arm: arm, x: geomean_speed[arm], y: overall_stats[arm][:out].to_f }
+    next unless geomean_speedup[arm] && overall_stats.dig(arm, :out) && rust_out > 0
+    out_t = overall_stats[arm][:out]
+    eff = rust_out / out_t.to_f
+    { arm: arm, x: geomean_speedup[arm], y: eff, detail: "#{format('%.1fx', geomean_speedup[arm])} speed, #{fmt(out_t)} tok" }
   end.compact
 
   write_pareto_svg(
     File.join(CHARTS_DIR, "pareto_code_vs_speed.svg"),
-    "Pareto Frontier: Owned Code vs. Runtime Speed",
-    "Geometric-mean runtime vs. fastest arm (log scale) vs. median final SLOC (96 sessions)",
-    "Normalized Runtime Latency (1.0x = fastest, log scale)",
-    "Final Owned Code (SLOC)",
+    "Pareto Frontier: Code Conciseness vs. Runtime Speed",
+    "Geometric-mean speedup over Ruby (log X) vs. code conciseness relative to Rust (Y, 96 sessions)",
+    "Runtime Speedup vs. Ruby (higher = faster, log scale)",
+    "Code Conciseness vs. Rust (Rust SLOC / Owned SLOC)",
     pareto_code_pts,
-    x_log: true, x_unit: "x", y_unit: " SLOC"
+    x_log: true, x_unit: "x", y_unit: "x"
   )
 
   write_pareto_svg(
     File.join(CHARTS_DIR, "pareto_tokens_vs_speed.svg"),
-    "Pareto Frontier: Agent Output Tokens vs. Runtime Speed",
-    "Geometric-mean runtime vs. fastest arm (log scale) vs. median Phase 1+2 output tokens (96 sessions)",
-    "Normalized Runtime Latency (1.0x = fastest, log scale)",
-    "Agent Output Tokens",
+    "Pareto Frontier: Token Efficiency vs. Runtime Speed",
+    "Geometric-mean speedup over Ruby (log X) vs. output token efficiency relative to Rust (Y, 96 sessions)",
+    "Runtime Speedup vs. Ruby (higher = faster, log scale)",
+    "Output Token Efficiency vs. Rust (higher = fewer tokens)",
     pareto_tok_pts,
-    x_log: true, x_unit: "x", y_unit: " tok"
+    x_log: true, x_unit: "x", y_unit: "x"
   )
 
   write_grouped_bar_svg(
