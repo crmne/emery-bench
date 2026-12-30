@@ -44,6 +44,14 @@ See per-driver summaries in [results/summary-codex.md](results/summary-codex.md)
 
 ## Charts
 
+### Pareto Frontier (X-Y Tradeoffs)
+
+![Pareto Frontier: Owned Code vs. Runtime Speed](charts/pareto_code_vs_speed.svg)
+
+![Pareto Frontier: Agent Output Tokens vs. Runtime Speed](charts/pareto_tokens_vs_speed.svg)
+
+### Per-Task Breakdown
+
 ![Final Owned Code (SLOC)](charts/owned_code.svg)
 
 ![Agent Output Tokens](charts/output_tokens.svg)
