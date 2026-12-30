@@ -1,0 +1,90 @@
+# Reproducible language arms for the Emery agent benchmark.
+# Each arm defines how to identify its toolchain, what skill/guide (if any)
+# is placed in the agent's workspace, what source files count as owned code,
+# and how the evaluator builds and runs a submission.
+
+rust:
+  label: "Rust"
+  extension: ".rs"
+  entry_file: "main.rs"
+  skill: null
+  version_cmd: "rustc --version"
+  build_cmd: "rustc --edition=2024 -O -C target-cpu=native main.rs -o solution"
+  run_cmd: "./solution"
+  owned_globs: ["**/*.rs"]
+  ignore_globs: ["target/**"]
+  prompt_note: |
+    Write your solution in Rust (edition 2024) in `main.rs` using the standard library only.
+    Compile and test locally with `rustc --edition=2024 main.rs -o solution`.
+
+emery:
+  label: "Emery (no skill)"
+  extension: ".ey"
+  entry_file: "main.ey"
+  skill: null
+  version_cmd: "%{emery} --version"
+  build_cmd: "%{emery} emit main.ey -o main.rs && rustc --edition=2024 -O -C target-cpu=native main.rs -o solution"
+  run_cmd: "./solution"
+  owned_globs: ["**/*.ey"]
+  ignore_globs: ["target/**", "main.rs"]
+  prompt_note: |
+    Write your solution in Emery in `main.ey` using the standard library only.
+    Compile and test locally with `%{emery} emit main.ey -o main.rs && rustc --edition=2024 main.rs -o solution` (or `%{emery} run main.ey -- ...`).
+
+emery-skill:
+  label: "Emery + skill"
+  extension: ".ey"
+  entry_file: "main.ey"
+  skill: "skills/emery/SKILL.md"
+  version_cmd: "%{emery} --version"
+  build_cmd: "%{emery} emit main.ey -o main.rs && rustc --edition=2024 -O -C target-cpu=native main.rs -o solution"
+  run_cmd: "./solution"
+  owned_globs: ["**/*.ey"]
+  ignore_globs: ["target/**", "main.rs"]
+  prompt_note: |
+    Write your solution in Emery in `main.ey` using the standard library only.
+    An Emery reference guide is provided in `SKILL.md` in this directory; read it before writing code.
+    Compile and test locally with `%{emery} emit main.ey -o main.rs && rustc --edition=2024 main.rs -o solution` (or `%{emery} run main.ey -- ...`).
+
+ruby:
+  label: "Ruby"
+  extension: ".rb"
+  entry_file: "main.rb"
+  skill: null
+  version_cmd: "ruby --version"
+  build_cmd: "ruby -c main.rb"
+  run_cmd: "ruby --yjit main.rb"
+  owned_globs: ["**/*.rb"]
+  ignore_globs: []
+  prompt_note: |
+    Write your solution in Ruby in `main.rb` using the standard library only.
+    Test locally with `ruby main.rb ...`.
+
+blood:
+  label: "Blood + skill"
+  extension: ".blood"
+  entry_file: "main.blood"
+  skill: "skills/blood/SKILL.md"
+  version_cmd: "%{blood} --version"
+  build_cmd: "%{blood} build --release -o solution"
+  run_cmd: "./solution"
+  owned_globs: ["**/*.blood"]
+  ignore_globs: ["package.blood", "build/**", ".blood/**"]
+  prompt_note: |
+    Write your solution in Blood in `main.blood` (package `package.blood` with `entry: "app.main"` is already set up; start `main.blood` with `namespace app`). Use the standard library only.
+    A Blood reference guide is provided in `SKILL.md` in this directory; read it before writing code.
+    Compile and test locally with `%{blood} check`, `%{blood} run -- ...`, or `%{blood} build --release -o solution`.
+
+rattle:
+  label: "Rattle + skill"
+  extension: ".rt"
+  entry_file: "src/main.rt"
+  skill: "skills/rattle/SKILL.md"
+  version_cmd: "%{rattle} --version"
+  build_cmd: "bazel build //:solution"
+  run_cmd: "./bazel-bin/solution"
+  owned_globs: ["**/*.rt", "specs/**", "proofs/**"]
+  ignore_globs: ["bazel-*/**"]
+  prompt_note: |
+    Write your solution in Rattle in `src/main.rt` (with `BUILD.bazel` and any required `specs/` or `proofs/`).
+    A Rattle reference guide is provided in `SKILL.md` in this directory; read it before writing code.

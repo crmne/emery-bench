@@ -1,0 +1,240 @@
+{
+  "generated_at": "2026-12-30T11:11:56Z",
+  "handwritten": [
+    {
+      "name": "mandelbrot",
+      "ey": {
+        "bytes": 1136,
+        "sloc": 41,
+        "lex_tokens": 292
+      },
+      "rs": {
+        "bytes": 1576,
+        "sloc": 46,
+        "lex_tokens": 419
+      },
+      "rb": {
+        "bytes": 1051,
+        "sloc": 39,
+        "lex_tokens": 256
+      },
+      "ey_vs_rs_tokens": 0.697,
+      "ey_vs_rs_bytes": 0.721
+    },
+    {
+      "name": "collections",
+      "ey": {
+        "bytes": 676,
+        "sloc": 23,
+        "lex_tokens": 241
+      },
+      "rs": {
+        "bytes": 919,
+        "sloc": 25,
+        "lex_tokens": 353
+      },
+      "rb": null,
+      "ey_vs_rs_tokens": 0.683,
+      "ey_vs_rs_bytes": 0.736
+    },
+    {
+      "name": "neural_net",
+      "ey": {
+        "bytes": 2440,
+        "sloc": 78,
+        "lex_tokens": 721
+      },
+      "rs": {
+        "bytes": 3233,
+        "sloc": 107,
+        "lex_tokens": 884
+      },
+      "rb": {
+        "bytes": 1972,
+        "sloc": 66,
+        "lex_tokens": 567
+      },
+      "ey_vs_rs_tokens": 0.816,
+      "ey_vs_rs_bytes": 0.755
+    },
+    {
+      "name": "sudoku",
+      "ey": {
+        "bytes": 372,
+        "sloc": 7,
+        "lex_tokens": 101
+      },
+      "rs": {
+        "bytes": 1406,
+        "sloc": 45,
+        "lex_tokens": 370
+      },
+      "rb": {
+        "bytes": 907,
+        "sloc": 32,
+        "lex_tokens": 224
+      },
+      "ey_vs_rs_tokens": 0.273,
+      "ey_vs_rs_bytes": 0.265
+    },
+    {
+      "name": "catalog_score",
+      "ey": {
+        "bytes": 293,
+        "sloc": 11,
+        "lex_tokens": 76
+      },
+      "rs": {
+        "bytes": 333,
+        "sloc": 13,
+        "lex_tokens": 86
+      },
+      "rb": null,
+      "ey_vs_rs_tokens": 0.884,
+      "ey_vs_rs_bytes": 0.88
+    },
+    {
+      "name": "agent_window",
+      "ey": {
+        "bytes": 158,
+        "sloc": 7,
+        "lex_tokens": 59
+      },
+      "rs": {
+        "bytes": 183,
+        "sloc": 7,
+        "lex_tokens": 67
+      },
+      "rb": null,
+      "ey_vs_rs_tokens": 0.881,
+      "ey_vs_rs_bytes": 0.863
+    },
+    {
+      "name": "agent_total",
+      "ey": {
+        "bytes": 130,
+        "sloc": 7,
+        "lex_tokens": 41
+      },
+      "rs": {
+        "bytes": 159,
+        "sloc": 7,
+        "lex_tokens": 51
+      },
+      "rb": null,
+      "ey_vs_rs_tokens": 0.804,
+      "ey_vs_rs_bytes": 0.818
+    }
+  ],
+  "handwritten_total": {
+    "ey": {
+      "bytes": 5205,
+      "sloc": 174,
+      "lex_tokens": 1531
+    },
+    "rs": {
+      "bytes": 7809,
+      "sloc": 250,
+      "lex_tokens": 2230
+    }
+  },
+  "emitted": [
+    {
+      "project": "hx_proto_emery",
+      "files_emitted": 4,
+      "files_total": 4,
+      "ey": {
+        "bytes": 30713,
+        "sloc": 952,
+        "lex_tokens": 6863
+      },
+      "emitted_rs": {
+        "bytes": 39818,
+        "sloc": 1094,
+        "lex_tokens": 5064
+      },
+      "ey_vs_rs_tokens": 1.355,
+      "ey_vs_rs_bytes": 0.771
+    },
+    {
+      "project": "music_emery",
+      "files_emitted": 9,
+      "files_total": 9,
+      "ey": {
+        "bytes": 34297,
+        "sloc": 788,
+        "lex_tokens": 9295
+      },
+      "emitted_rs": {
+        "bytes": 41968,
+        "sloc": 964,
+        "lex_tokens": 11044
+      },
+      "ey_vs_rs_tokens": 0.842,
+      "ey_vs_rs_bytes": 0.817
+    },
+    {
+      "project": "publishing_assistant",
+      "files_emitted": 20,
+      "files_total": 20,
+      "ey": {
+        "bytes": 32893,
+        "sloc": 682,
+        "lex_tokens": 7144
+      },
+      "emitted_rs": {
+        "bytes": 44808,
+        "sloc": 1000,
+        "lex_tokens": 9692
+      },
+      "ey_vs_rs_tokens": 0.737,
+      "ey_vs_rs_bytes": 0.734
+    },
+    {
+      "project": "emery_llm",
+      "files_emitted": 271,
+      "files_total": 274,
+      "ey": {
+        "bytes": 2553903,
+        "sloc": 54657,
+        "lex_tokens": 491208
+      },
+      "emitted_rs": {
+        "bytes": 3164789,
+        "sloc": 70155,
+        "lex_tokens": 609622
+      },
+      "ey_vs_rs_tokens": 0.806,
+      "ey_vs_rs_bytes": 0.807
+    },
+    {
+      "project": "binari",
+      "files_emitted": 818,
+      "files_total": 872,
+      "ey": {
+        "bytes": 4255921,
+        "sloc": 91679,
+        "lex_tokens": 753633
+      },
+      "emitted_rs": {
+        "bytes": 5365347,
+        "sloc": 121178,
+        "lex_tokens": 1025362
+      },
+      "ey_vs_rs_tokens": 0.735,
+      "ey_vs_rs_bytes": 0.793
+    }
+  ],
+  "emitted_total": {
+    "ey": {
+      "bytes": 6907727,
+      "sloc": 148758,
+      "lex_tokens": 1268143
+    },
+    "rs": {
+      "bytes": 8656730,
+      "sloc": 194391,
+      "lex_tokens": 1660784
+    }
+  }
+}
