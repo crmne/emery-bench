@@ -24,8 +24,8 @@
 <text x="60" y="168.7" text-anchor="end" font-size="11" fill="#64748b">225</text>
 <line x1="70" y1="78.0" x2="850" y2="78.0" stroke="#e2e8f0" stroke-width="1"/>
 <text x="60" y="82.0" text-anchor="end" font-size="11" fill="#64748b">338</text>
-<rect x="106.4" y="244.4" width="19.9" height="93.6" rx="3" fill="#E11D48"/>
-<text x="116.3" y="238.4" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">122</text>
+<rect x="106.4" y="225.5" width="19.9" height="112.5" rx="3" fill="#E11D48"/>
+<text x="116.3" y="219.5" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">146</text>
 <rect x="134.3" y="187.8" width="19.9" height="150.2" rx="3" fill="#D97706"/>
 <text x="144.2" y="181.8" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">195</text>
 <rect x="162.2" y="196.6" width="19.9" height="141.4" rx="3" fill="#06B6D4"/>
@@ -39,8 +39,8 @@
 <rect x="273.7" y="257.9" width="19.9" height="80.1" rx="3" fill="#16A34A"/>
 <text x="283.7" y="251.9" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">104</text>
 <text x="200.0" y="376" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">logstats</text>
-<rect x="366.4" y="245.6" width="19.9" height="92.4" rx="3" fill="#E11D48"/>
-<text x="376.3" y="239.6" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">120</text>
+<rect x="366.4" y="240.6" width="19.9" height="97.4" rx="3" fill="#E11D48"/>
+<text x="376.3" y="234.6" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">127</text>
 <rect x="394.3" y="199.7" width="19.9" height="138.3" rx="3" fill="#D97706"/>
 <text x="404.2" y="193.7" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">180</text>
 <rect x="422.2" y="190.5" width="19.9" height="147.5" rx="3" fill="#06B6D4"/>
@@ -54,8 +54,8 @@
 <rect x="533.7" y="261.7" width="19.9" height="76.3" rx="3" fill="#16A34A"/>
 <text x="543.7" y="255.7" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">99</text>
 <text x="460.0" y="376" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">scheduler</text>
-<rect x="626.4" y="159.7" width="19.9" height="178.3" rx="3" fill="#E11D48"/>
-<text x="636.3" y="153.7" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">232</text>
+<rect x="626.4" y="125.0" width="19.9" height="213.0" rx="3" fill="#E11D48"/>
+<text x="636.3" y="119.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">277</text>
 <rect x="654.3" y="136.6" width="19.9" height="201.4" rx="3" fill="#D97706"/>
 <text x="664.2" y="130.6" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">262</text>
 <rect x="682.2" y="111.9" width="19.9" height="226.1" rx="3" fill="#06B6D4"/>

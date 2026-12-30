@@ -17,16 +17,27 @@ CHARTS_DIR = File.join(ROOT, "charts")
 
 abort "No ledger found at #{LEDGER}" unless File.exist?(LEDGER)
 
-opts = { label: nil, charts: false, out: nil, tasks: nil }
+opts = { label: nil, charts: false, out: nil, tasks: nil, emery_labels: nil, other_labels: nil }
 OptionParser.new do |o|
   o.on("--label NAME") { |v| opts[:label] = v }
   o.on("--charts") { opts[:charts] = true }
   o.on("--out PATH") { |v| opts[:out] = v }
   o.on("--tasks LIST") { |v| opts[:tasks] = v.split(",") }
+  o.on("--emery-labels LIST") { |v| opts[:emery_labels] = v.split(",") }
+  o.on("--other-labels LIST") { |v| opts[:other_labels] = v.split(",") }
 end.parse!
 
 rows = File.readlines(LEDGER).map { |l| JSON.parse(l) }
 rows.select! { |r| r["label"] == opts[:label] } if opts[:label]
+if opts[:emery_labels] || opts[:other_labels]
+  rows.select! do |r|
+    if r["arm"] == "emery-skill"
+      opts[:emery_labels].nil? || opts[:emery_labels].include?(r["label"])
+    else
+      opts[:other_labels].nil? || opts[:other_labels].include?(r["label"])
+    end
+  end
+end
 rows.select! { |r| opts[:tasks].include?(r["task"]) } if opts[:tasks]
 abort "No matching runs in #{LEDGER}" if rows.empty?
 
