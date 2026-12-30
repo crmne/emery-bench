@@ -46,23 +46,23 @@ See per-driver summaries in [results/summary-codex.md](results/summary-codex.md)
 
 ### Quadrant & Pareto Frontier Plots (Up and to the Right = Better)
 
-![Quadrant 1: Code Conciseness vs. Runtime Speed](charts/pareto_code_vs_speed.svg)
+![Lines of Code vs. Runtime Speed](https://raw.githubusercontent.com/crmne/emery-bench/6d58d4b/charts/pareto_code_vs_speed.svg)
 
-![Quadrant 2: Token Efficiency vs. Runtime Speed](charts/pareto_tokens_vs_speed.svg)
+![Agent Output Tokens vs. Runtime Speed](https://raw.githubusercontent.com/crmne/emery-bench/6d58d4b/charts/pareto_tokens_vs_speed.svg)
 
-![Quadrant 3: Agent Tokens vs. Owned Code Size](charts/pareto_tokens_vs_code.svg)
+![Agent Output Tokens vs. Lines of Code](https://raw.githubusercontent.com/crmne/emery-bench/6d58d4b/charts/pareto_tokens_vs_code.svg)
 
-![Quadrant 4: Production Runtime Speed vs. Memory Efficiency](charts/pareto_speed_vs_memory.svg)
+![Peak Memory vs. Runtime Speed](https://raw.githubusercontent.com/crmne/emery-bench/6d58d4b/charts/pareto_speed_vs_memory.svg)
 
-![Quadrant 5: The Novelty Tax](charts/pareto_novelty_tax.svg)
+![Agent Active Time vs. Total Input Tokens](https://raw.githubusercontent.com/crmne/emery-bench/6d58d4b/charts/pareto_novelty_tax.svg)
 
 ### Per-Task Breakdown
 
-![Final Owned Code (SLOC)](charts/owned_code.svg)
+![Final Owned Code (SLOC)](https://raw.githubusercontent.com/crmne/emery-bench/6d58d4b/charts/owned_code.svg)
 
-![Agent Output Tokens](charts/output_tokens.svg)
+![Agent Output Tokens](https://raw.githubusercontent.com/crmne/emery-bench/6d58d4b/charts/output_tokens.svg)
 
-![Runtime Latency on Hidden Stress Workloads](charts/runtime_speed.svg)
+![Runtime Latency on Hidden Stress Workloads](https://raw.githubusercontent.com/crmne/emery-bench/6d58d4b/charts/runtime_speed.svg)
 
 ---
 
