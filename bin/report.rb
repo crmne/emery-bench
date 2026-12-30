@@ -359,8 +359,7 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:
       dx = 14
     end
     anchor = dx < 0 ? "end" : "start"
-    tag = on_f ? "" : " (dominated)"
-    svg << %(<text x="#{(cx + dx).round(1)}" y="#{(cy + dy).round(1)}" text-anchor="#{anchor}" font-size="13" font-weight="700" fill="#0f172a">#{ARM_LABELS[p[:arm]]}#{tag}</text>)
+    svg << %(<text x="#{(cx + dx).round(1)}" y="#{(cy + dy).round(1)}" text-anchor="#{anchor}" font-size="13" font-weight="700" fill="#0f172a">#{ARM_LABELS[p[:arm]]}</text>)
     svg << %(<text x="#{(cx + dx).round(1)}" y="#{(cy + dy + 15).round(1)}" text-anchor="#{anchor}" font-size="11" fill="#475569">#{p[:detail]}</text>)
   end
 
