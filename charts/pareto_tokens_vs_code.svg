@@ -32,20 +32,6 @@
 <text x="832" y="408" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">Small Code, More Tokens</text>
 <text x="468.0" y="472" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Lines of Code (SLOC, fewer →)</text>
 <text x="22" y="247.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b" transform="rotate(-90 22 247.0)">Agent Output Tokens (fewer ↑)</text>
-<line x1="600.4" y1="303.2" x2="92" y2="303.2" stroke="#E11D48" stroke-width="2" stroke-opacity="0.28"/>
-<line x1="546.9" y1="244.8" x2="546.9" y2="418" stroke="#E11D48" stroke-width="2" stroke-opacity="0.28"/>
-<line x1="317.2" y1="266.8" x2="92" y2="266.8" stroke="#D97706" stroke-width="2" stroke-opacity="0.28"/>
-<line x1="253.1" y1="201.8" x2="253.1" y2="341.1" stroke="#D97706" stroke-width="2" stroke-opacity="0.28"/>
-<line x1="322.5" y1="233.8" x2="92" y2="233.8" stroke="#06B6D4" stroke-width="2" stroke-opacity="0.28"/>
-<line x1="290.5" y1="223.2" x2="290.5" y2="290.0" stroke="#06B6D4" stroke-width="2" stroke-opacity="0.28"/>
-<line x1="413.4" y1="347.7" x2="92" y2="347.7" stroke="#7C3AED" stroke-width="2" stroke-opacity="0.28"/>
-<line x1="365.3" y1="314.5" x2="365.3" y2="418" stroke="#7C3AED" stroke-width="2" stroke-opacity="0.28"/>
-<line x1="579.0" y1="174.9" x2="429.4" y2="174.9" stroke="#2563EB" stroke-width="2" stroke-opacity="0.28"/>
-<line x1="549.6" y1="153.6" x2="549.6" y2="328.8" stroke="#2563EB" stroke-width="2" stroke-opacity="0.28"/>
-<line x1="844" y1="131.5" x2="461.5" y2="131.5" stroke="#DC2626" stroke-width="2" stroke-opacity="0.28"/>
-<line x1="723.3" y1="105.3" x2="723.3" y2="170.7" stroke="#DC2626" stroke-width="2" stroke-opacity="0.28"/>
-<line x1="814.1" y1="171.6" x2="349.3" y2="171.6" stroke="#16A34A" stroke-width="2" stroke-opacity="0.28"/>
-<line x1="696.5" y1="131.3" x2="696.5" y2="243.5" stroke="#16A34A" stroke-width="2" stroke-opacity="0.28"/>
 <circle cx="546.9" cy="303.2" r="7" fill="#E11D48" stroke="#ffffff" stroke-width="2.5"/>
 <text x="532.9" y="289.2" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Emery</text>
 <text x="532.9" y="304.2" text-anchor="end" font-size="11" fill="#475569">146 SLOC, 5,780 tok</text>

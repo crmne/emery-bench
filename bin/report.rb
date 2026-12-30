@@ -353,23 +353,6 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:
     svg << %(<text x="#{mx.round(1)}" y="#{my.round(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Pareto frontier</text>)
   end
 
-  # Draw subtle min..max range whiskers behind each dot if provided
-  points.each do |p|
-    cx = tx.call(p[:x])
-    cy = ty.call(p[:y])
-    col = ARM_COLORS[p[:arm]] || "#64748b"
-    if p[:x_min] && p[:x_max] && p[:x_min] > 0 && p[:x_max] > 0
-      x1 = tx.call(p[:x_min]).clamp(pad_l, pad_l + plot_w)
-      x2 = tx.call(p[:x_max]).clamp(pad_l, pad_l + plot_w)
-      svg << %(<line x1="#{x1.round(1)}" y1="#{cy.round(1)}" x2="#{x2.round(1)}" y2="#{cy.round(1)}" stroke="#{col}" stroke-width="2" stroke-opacity="0.28"/>)
-    end
-    if p[:y_min] && p[:y_max]
-      y1 = ty.call(p[:y_min]).clamp(pad_t, pad_t + plot_h)
-      y2 = ty.call(p[:y_max]).clamp(pad_t, pad_t + plot_h)
-      svg << %(<line x1="#{cx.round(1)}" y1="#{y1.round(1)}" x2="#{cx.round(1)}" y2="#{y2.round(1)}" stroke="#{col}" stroke-width="2" stroke-opacity="0.28"/>)
-    end
-  end
-
   # Plot points with clean label placement
   offsets = {
     "ruby" => [14, -12],
