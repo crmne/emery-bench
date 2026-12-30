@@ -17,15 +17,17 @@ CHARTS_DIR = File.join(ROOT, "charts")
 
 abort "No ledger found at #{LEDGER}" unless File.exist?(LEDGER)
 
-opts = { label: nil, charts: false, out: nil }
+opts = { label: nil, charts: false, out: nil, tasks: nil }
 OptionParser.new do |o|
   o.on("--label NAME") { |v| opts[:label] = v }
   o.on("--charts") { opts[:charts] = true }
   o.on("--out PATH") { |v| opts[:out] = v }
+  o.on("--tasks LIST") { |v| opts[:tasks] = v.split(",") }
 end.parse!
 
 rows = File.readlines(LEDGER).map { |l| JSON.parse(l) }
 rows.select! { |r| r["label"] == opts[:label] } if opts[:label]
+rows.select! { |r| opts[:tasks].include?(r["task"]) } if opts[:tasks]
 abort "No matching runs in #{LEDGER}" if rows.empty?
 
 ARM_ORDER = %w[emery-skill rust go blood typescript ruby python emery rattle].freeze
@@ -378,10 +380,11 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:
 end
 
 if opts[:charts]
-  # Geometric-mean runtime in real milliseconds across tasks
+  # Only include tasks where EVERY arm has a valid measurement (never mix 3-task and 4-task averages!)
+  complete_tasks = tasks.select { |t| arms.all? { |a| (task_stats.dig([t, a], :ms) || 0) > 0 } }
   geomean_ms = {}
   arms.each do |arm|
-    vals = tasks.map { |t| task_stats.dig([t, arm], :ms) }.compact.select { |v| v > 0 }
+    vals = complete_tasks.map { |t| task_stats.dig([t, arm], :ms) }.compact.select { |v| v > 0 }
     next if vals.empty?
     geomean_ms[arm] = Math.exp(vals.map { |v| Math.log(v) }.sum / vals.size)
   end

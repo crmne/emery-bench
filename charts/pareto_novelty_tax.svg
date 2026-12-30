@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" width="900" height="490" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #ffffff;">
 <rect width="900" height="490" fill="#ffffff" rx="8"/>
 <text x="92" y="32" font-size="20" font-weight="700" fill="#0f172a">Agent Active Time vs. Total Input Tokens</text>
-<text x="92" y="52" font-size="13" fill="#475569">Median Phase 1+2 agent active time (seconds) vs. total input tokens (172 sessions)</text>
+<text x="92" y="52" font-size="13" fill="#475569">Median Phase 1+2 agent active time (seconds) vs. total input tokens (168 sessions)</text>
 <rect x="92" y="76" width="752" height="342" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="468.0" y="76" width="376.0" height="171.0" fill="#ecfdf5" fill-opacity="0.75"/>
 <line x1="92" y1="76.0" x2="844" y2="76.0" stroke="#e2e8f0" stroke-width="1"/>
