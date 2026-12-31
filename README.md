@@ -16,7 +16,7 @@ Three realistic, standard-library-only tasks (`logstats`, `scheduler`, and held-
 
 | Language | P1/P2 Pass | Med Output Tok | Med Input Tok | Med Active Time | Compile Fails | Final Owned SLOC | Final Owned Tok | Med Peak RSS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Emery (`v4`)** | 12/12 | **4,965** | 417,186 | 149.8s | 1.5 | **137** | **1,222** | **12.0 MB** |
+| **Emery (`v5`/`v4`)** | 12/12 | **4,958** | 381,705 | 148.3s | **1.0** | **137** | **1,238** | **12.1 MB** |
 | **Rust** | 12/12 | 5,283 | 265,100 | 125.6s | 0.0 | 201 | 1,701 | 12.0 MB |
 | **Go** | 12/12 | 4,834 | 248,969 | 164.4s | 1.0 | 194 | 1,553 | 12.1 MB |
 | **Blood** | 12/12 | 6,387 | 619,493 | 182.5s | 3.0 | 180 | 1,778 | 12.0 MB |
@@ -28,21 +28,21 @@ Three realistic, standard-library-only tasks (`logstats`, `scheduler`, and held-
 
 | Task | Language | Pass | Med Out Tok | Med In Tok | Med Time | Owned SLOC | Owned Tok | Run (ms) | Peak RSS |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `logstats` (30k lines) | **Emery (`v4`)** | 4/4 | 4,885 | 355,381 | 149.5s | **137** | **1,225** | **10.1** | 12.0 MB |
+| `logstats` (30k lines) | **Emery** | 4/4 | 4,887 | 360,268 | 135.4s | **137** | **1,225** | **10.1** | 12.0 MB |
 | `logstats` (30k lines) | Rust | 4/4 | 5,290 | 262,619 | 125.6s | 195 | 1,691 | 10.8 | 12.1 MB |
 | `logstats` (30k lines) | Go | 4/4 | 4,289 | 220,728 | 120.8s | 184 | 1,212 | 12.4 | 12.1 MB |
 | `logstats` (30k lines) | Blood | 4/4 | 6,558 | 716,345 | 193.0s | 177 | 1,722 | 14.1 | 12.0 MB |
 | `logstats` (30k lines) | TypeScript | 4/4 | 3,726 | 209,051 | 114.4s | 122 | 1,282 | 51.9 | 51.8 MB |
 | `logstats` (30k lines) | Ruby | 4/4 | 3,070 | 216,450 | 85.4s | 85 | 648 | 91.6 | 19.5 MB |
 | `logstats` (30k lines) | Python | 4/4 | 3,584 | 241,329 | 113.3s | 104 | 752 | 76.1 | 49.1 MB |
-| `scheduler` (2k DAG) | **Emery (`v4`)** | 4/4 | 4,965 | 399,428 | 148.6s | **124** | **1,169** | **2.2** | 12.1 MB |
+| `scheduler` (2k DAG) | **Emery** | 4/4 | 4,965 | 399,428 | 148.6s | **125** | **1,169** | **2.2** | 12.1 MB |
 | `scheduler` (2k DAG) | Rust | 4/4 | 4,635 | 221,580 | 110.9s | 180 | 1,531 | 1.7 | 12.1 MB |
 | `scheduler` (2k DAG) | Go | 4/4 | 4,701 | 247,009 | 166.9s | 192 | 1,553 | 3.7 | 12.0 MB |
 | `scheduler` (2k DAG) | Blood | 4/4 | 6,006 | 650,782 | 164.6s | 126 | 1,338 | 1.9 | 12.0 MB |
 | `scheduler` (2k DAG) | TypeScript | 4/4 | 3,763 | 239,936 | 129.5s | 144 | 1,485 | 11.5 | 34.7 MB |
 | `scheduler` (2k DAG) | Ruby | 4/4 | 3,636 | 204,744 | 90.4s | 113 | 880 | 36.2 | 17.8 MB |
 | `scheduler` (2k DAG) | Python | 4/4 | 3,620 | 209,940 | 99.9s | 99 | 728 | 44.3 | 49.3 MB |
-| `expr` (10k evals) | **Emery (`v4`)** | 4/4 | 6,782 | 507,595 | 192.9s | **242** | **2,039** | **6.1** | 12.0 MB |
+| `expr` (10k evals) | **Emery** | 4/4 | 6,782 | 399,720 | **147.2s** | **212** | **1,947** | **6.1** | 12.1 MB |
 | `expr` (10k evals) | Rust | 4/4 | 5,790 | 298,375 | 153.6s | 262 | 2,119 | 6.9 | 11.9 MB |
 | `expr` (10k evals) | Go | 4/4 | 5,316 | 308,739 | 172.3s | 294 | 1,746 | 7.2 | 12.1 MB |
 | `expr` (10k evals) | Blood | 4/4 | 6,387 | 532,045 | 179.0s | 237 | 2,107 | 4.3 | 12.0 MB |
@@ -59,7 +59,20 @@ See per-driver summaries in [results/summary-codex.md](results/summary-codex.md)
 | `v1` baseline | 5,240 | 429,320 | 130.7s | 2.0 | 127 | 7.36 ms (`11.4` / `2.6` / `13.4`) |
 | `v2` compiler fixes (`da997d1d`) | 5,910 | 489,886 | 160.6s | **1.0** | 132 | 6.37 ms (`9.8` / `2.4` / `11.0`) |
 | `v3` compiler + 4.7 KB skill | 5,780 | **375,077** | 152.9s | **1.0** | 146 | **4.82 ms** (`9.7` / `1.9` / `6.0`) |
-| **`v4` compiler + 3.5 KB Ruby-idiomatic skill** | **4,965** | 417,186 | 149.8s | 1.5 | **137** | **5.17 ms** (`10.1` / `2.2` / `6.1`) |
+| `v4` compiler (`da997d1d`) + 3.5 KB skill | 4,965 | 417,186 | 149.8s | 1.5 | 137 | 5.17 ms (`10.1` / `2.2` / `6.1`) |
+| **`v5` latest (`70597a9a` Claude + `da997d1d` Codex)** | **4,958** | **381,705** | **148.3s** | **1.0** | **137** | **5.17 ms** (`10.1` / `2.2` / `6.1`) |
+
+### Latest Emery (`70597a9a`) on Claude Code Alone (42 Sessions, 7 Languages)
+
+| Language | Med Out Tok | Med Active Time | Final Owned SLOC | `logstats` | `scheduler` | `expr` | Peak RSS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Emery (`70597a9a`)** | 7,711 | **64.5s** | **94** | **4.8 ms** | **1.6 ms** | **3.6 ms** | **12.1 MB** |
+| Rust | 6,559 | 78.2s | 166 | 8.8 ms | 1.6 ms | 4.3 ms | 12.0 MB |
+| Go | 6,879 | 75.7s | 226 | 12.7 ms | 3.5 ms | 3.8 ms | 11.9 MB |
+| Blood | 12,850 | 130.7s | 235 | 9.7 ms | 1.8 ms | 3.7 ms | 12.1 MB |
+| TypeScript (Bun) | 7,219 | 70.4s | 154 | 44.2 ms | 17.8 ms | 37.2 ms | 51.5 MB |
+| Ruby | 6,379 | 58.2s | 132 | 96.4 ms | 39.0 ms | 190.6 ms | 19.7 MB |
+| Python | 5,565 | 79.8s | 134 | 77.3 ms | 36.0 ms | 147.8 ms | 49.1 MB |
 
 ---
 
@@ -67,23 +80,23 @@ See per-driver summaries in [results/summary-codex.md](results/summary-codex.md)
 
 ### Quadrant & Pareto Frontier Plots (Up and to the Right = Better, with IQR/Range Whiskers)
 
-![Lines of Code vs. Runtime Speed](https://raw.githubusercontent.com/crmne/emery-bench/e455afc/charts/pareto_code_vs_speed.svg)
+![Lines of Code vs. Runtime Speed](https://raw.githubusercontent.com/crmne/emery-bench/f191e18/charts/pareto_code_vs_speed.svg)
 
-![Agent Output Tokens vs. Runtime Speed](https://raw.githubusercontent.com/crmne/emery-bench/e455afc/charts/pareto_tokens_vs_speed.svg)
+![Agent Output Tokens vs. Runtime Speed](https://raw.githubusercontent.com/crmne/emery-bench/f191e18/charts/pareto_tokens_vs_speed.svg)
 
-![Agent Output Tokens vs. Lines of Code](https://raw.githubusercontent.com/crmne/emery-bench/e455afc/charts/pareto_tokens_vs_code.svg)
+![Agent Output Tokens vs. Lines of Code](https://raw.githubusercontent.com/crmne/emery-bench/f191e18/charts/pareto_tokens_vs_code.svg)
 
-![Peak Memory vs. Runtime Speed](https://raw.githubusercontent.com/crmne/emery-bench/e455afc/charts/pareto_speed_vs_memory.svg)
+![Peak Memory vs. Runtime Speed](https://raw.githubusercontent.com/crmne/emery-bench/f191e18/charts/pareto_speed_vs_memory.svg)
 
-![Agent Active Time vs. Total Input Tokens](https://raw.githubusercontent.com/crmne/emery-bench/e455afc/charts/pareto_novelty_tax.svg)
+![Agent Active Time vs. Total Input Tokens](https://raw.githubusercontent.com/crmne/emery-bench/f191e18/charts/pareto_novelty_tax.svg)
 
 ### Per-Task Breakdown
 
-![Final Owned Code (SLOC)](https://raw.githubusercontent.com/crmne/emery-bench/e455afc/charts/owned_code.svg)
+![Final Owned Code (SLOC)](https://raw.githubusercontent.com/crmne/emery-bench/f191e18/charts/owned_code.svg)
 
-![Agent Output Tokens](https://raw.githubusercontent.com/crmne/emery-bench/e455afc/charts/output_tokens.svg)
+![Agent Output Tokens](https://raw.githubusercontent.com/crmne/emery-bench/f191e18/charts/output_tokens.svg)
 
-![Runtime Latency on Hidden Stress Workloads](https://raw.githubusercontent.com/crmne/emery-bench/e455afc/charts/runtime_speed.svg)
+![Runtime Latency on Hidden Stress Workloads](https://raw.githubusercontent.com/crmne/emery-bench/f191e18/charts/runtime_speed.svg)
 
 ---
 
