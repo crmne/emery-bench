@@ -158,6 +158,24 @@ def parse_stream_usage(stream_path, driver)
         usage[:cache_read] += u["cached_input_tokens"].to_i
         usage[:output] += u["output_tokens"].to_i
       end
+    when "agy"
+      if ev["event"] == "step_update" && ev["step_update"].is_a?(Hash)
+        su = ev["step_update"]
+        if su["state"] == "DONE" && su["step_type"] == "tool_call"
+          usage[:tool_calls] += 1
+          cmd = su.dig("tool_call", "arguments").to_s
+          if cmd.match?(/\b(rustc|cargo|emery|blood|bazel|go\s+build|bun\s+build|ruby\s+-c|py_compile)\b/)
+            usage[:compile_attempts] += 1
+            out = su.dig("tool_call", "output").to_s
+            usage[:compile_failures] += 1 if out.match?(/error(\[E\d+\])?:|SyntaxError|rejected|Command exited with code [1-9]/i)
+          end
+        end
+      elsif ev["event"] == "result" && ev["result"].is_a?(Hash)
+        u = ev["result"]["usage"] || {}
+        usage[:input] = u["input_tokens"].to_i
+        usage[:output] = u["output_tokens"].to_i
+        usage[:cache_read] = u["cache_read_tokens"].to_i
+      end
     end
   end
   usage
@@ -177,8 +195,12 @@ def run_agent(driver, model, workspace, prompt_text, stream_path, timeout_s, too
           base += ["--model", model] if model && !model.empty?
           base << prompt_text
           base
+        when "agy"
+          base = ["agy", "-p", prompt_text, "--dangerously-skip-permissions", "--disable-slash-commands", "--output-format", "stream-json"]
+          base += ["--model", model] if model && !model.empty?
+          base
         else
-          abort "Unknown driver: #{driver} (use claude or codex)"
+          abort "Unknown driver: #{driver} (use claude, codex, or agy)"
         end
 
   t0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)

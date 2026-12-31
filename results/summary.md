@@ -6,7 +6,7 @@ Total recorded sessions: **168** (84 end-to-end Phase 1 + Phase 2 runs across 3 
 
 | Language | P1 Pass | P2 Pass | Med Output Tok | Med Input Tok | Med Active Time | Med Compile Fails | Final Owned SLOC | Final Owned Tok | Med Peak RSS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Emery** | 12/12 | 12/12 | 4,965 | 417,186 | 149.8s | 1.5 | 137 | 1,238 | 12.0 MB |
+| **Emery** | 12/12 | 12/12 | 4,958 | 381,705 | 148.3s | 1.0 | 137 | 1,238 | 12.1 MB |
 | **Rust** | 12/12 | 12/12 | 5,283 | 265,100 | 125.6s | 0.0 | 201 | 1,701 | 12.0 MB |
 | **Go** | 12/12 | 12/12 | 4,834 | 248,969 | 164.4s | 1.0 | 194 | 1,553 | 12.1 MB |
 | **Blood** | 12/12 | 12/12 | 6,387 | 619,493 | 182.5s | 3.0 | 180 | 1,778 | 12.0 MB |
@@ -18,7 +18,7 @@ Total recorded sessions: **168** (84 end-to-end Phase 1 + Phase 2 runs across 3 
 
 | Task | Language | P1/P2 Pass | Med Out Tok | Med In Tok | Med Time | Owned SLOC | Owned Tok | Run (ms) | Peak RSS |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `logstats` | Emery | 4/4 of 4 | 4,887 | 386,259 | 135.4s | 137 | 1,225 | 10.1 | 12.0 MB |
+| `logstats` | Emery | 4/4 of 4 | 4,887 | 360,268 | 135.4s | 137 | 1,225 | 10.1 | 12.0 MB |
 | `logstats` | Rust | 4/4 of 4 | 5,290 | 262,619 | 125.6s | 195 | 1,691 | 10.8 | 12.1 MB |
 | `logstats` | Go | 4/4 of 4 | 4,289 | 220,728 | 120.8s | 184 | 1,212 | 12.4 | 12.1 MB |
 | `logstats` | Blood | 4/4 of 4 | 6,558 | 716,345 | 193.0s | 177 | 1,722 | 14.1 | 12.0 MB |
@@ -32,7 +32,7 @@ Total recorded sessions: **168** (84 end-to-end Phase 1 + Phase 2 runs across 3 
 | `scheduler` | TypeScript | 4/4 of 4 | 3,763 | 239,936 | 129.5s | 144 | 1,485 | 11.5 | 34.7 MB |
 | `scheduler` | Ruby | 4/4 of 4 | 3,636 | 204,744 | 90.4s | 113 | 880 | 36.2 | 17.8 MB |
 | `scheduler` | Python | 4/4 of 4 | 3,620 | 209,940 | 99.9s | 99 | 728 | 44.3 | 49.3 MB |
-| `expr` | Emery | 4/4 of 4 | 6,782 | 503,325 | 192.9s | 242 | 2,039 | 6.1 | 12.0 MB |
+| `expr` | Emery | 4/4 of 4 | 6,782 | 399,720 | 147.2s | 212 | 1,947 | 6.1 | 12.1 MB |
 | `expr` | Rust | 4/4 of 4 | 5,790 | 298,375 | 153.6s | 262 | 2,119 | 6.9 | 11.9 MB |
 | `expr` | Go | 4/4 of 4 | 5,316 | 308,739 | 172.3s | 294 | 1,746 | 7.2 | 12.1 MB |
 | `expr` | Blood | 4/4 of 4 | 6,387 | 532,045 | 179.0s | 237 | 2,107 | 4.3 | 12.0 MB |

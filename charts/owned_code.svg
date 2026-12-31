@@ -54,8 +54,8 @@
 <rect x="533.7" y="261.7" width="19.9" height="76.3" rx="3" fill="#16A34A"/>
 <text x="543.7" y="255.7" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">99</text>
 <text x="460.0" y="376" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">scheduler</text>
-<rect x="626.4" y="152.0" width="19.9" height="186.0" rx="3" fill="#E11D48"/>
-<text x="636.3" y="146.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">242</text>
+<rect x="626.4" y="175.1" width="19.9" height="162.9" rx="3" fill="#E11D48"/>
+<text x="636.3" y="169.1" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">212</text>
 <rect x="654.3" y="136.6" width="19.9" height="201.4" rx="3" fill="#D97706"/>
 <text x="664.2" y="130.6" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">262</text>
 <rect x="682.2" y="111.9" width="19.9" height="226.1" rx="3" fill="#06B6D4"/>

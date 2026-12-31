@@ -32,9 +32,9 @@
 <text x="832" y="408" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">Small Code, More Tokens</text>
 <text x="468.0" y="472" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Lines of Code (SLOC, fewer →)</text>
 <text x="22" y="247.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b" transform="rotate(-90 22 247.0)">Agent Output Tokens (fewer ↑)</text>
-<circle cx="595.0" cy="243.5" r="7" fill="#E11D48" stroke="#ffffff" stroke-width="2.5"/>
-<text x="581.0" y="229.5" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Emery</text>
-<text x="581.0" y="244.5" text-anchor="end" font-size="11" fill="#475569">137 SLOC, 4,965 tok</text>
+<circle cx="595.0" cy="243.0" r="7" fill="#E11D48" stroke="#ffffff" stroke-width="2.5"/>
+<text x="581.0" y="229.0" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Emery</text>
+<text x="581.0" y="244.0" text-anchor="end" font-size="11" fill="#475569">137 SLOC, 4,958 tok</text>
 <circle cx="253.1" cy="266.8" r="7" fill="#D97706" stroke="#ffffff" stroke-width="2.5"/>
 <text x="267.1" y="274.8" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Rust</text>
 <text x="267.1" y="289.8" text-anchor="start" font-size="11" fill="#475569">201 SLOC, 5,283 tok</text>

@@ -32,12 +32,12 @@
 <text x="832" y="408" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">Fast, More Tokens</text>
 <text x="468.0" y="472" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Runtime (ms, faster →)</text>
 <text x="22" y="247.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b" transform="rotate(-90 22 247.0)">Agent Output Tokens (fewer ↑)</text>
-<polyline points="160.7,131.5 391.8,174.9 694.6,233.8 759.1,243.5 765.3,266.8 770.7,347.7" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+<polyline points="160.7,131.5 391.8,174.9 694.6,233.8 759.1,243.0 765.3,266.8 770.7,347.7" fill="none" stroke="#0f172a" stroke-width="2.2"/>
 <text x="276.3" y="141.2" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Pareto frontier</text>
-<circle cx="759.1" cy="243.5" r="9" fill="#E11D48" stroke="#ffffff" stroke-width="2.5"/>
-<circle cx="759.1" cy="243.5" r="12" fill="none" stroke="#E11D48" stroke-width="1.5" stroke-opacity="0.45"/>
-<text x="745.1" y="229.5" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Emery</text>
-<text x="745.1" y="244.5" text-anchor="end" font-size="11" fill="#475569">5.2 ms, 4,965 tok</text>
+<circle cx="759.1" cy="243.0" r="9" fill="#E11D48" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="759.1" cy="243.0" r="12" fill="none" stroke="#E11D48" stroke-width="1.5" stroke-opacity="0.45"/>
+<text x="745.1" y="229.0" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Emery</text>
+<text x="745.1" y="244.0" text-anchor="end" font-size="11" fill="#475569">5.2 ms, 4,958 tok</text>
 <circle cx="765.3" cy="266.8" r="9" fill="#D97706" stroke="#ffffff" stroke-width="2.5"/>
 <circle cx="765.3" cy="266.8" r="12" fill="none" stroke="#D97706" stroke-width="1.5" stroke-opacity="0.45"/>
 <text x="751.3" y="274.8" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Rust</text>
