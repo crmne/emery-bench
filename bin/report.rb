@@ -178,61 +178,92 @@ if opts[:out]
 end
 
 def write_grouped_bar_svg(path, title, subtitle, tasks, arms, values_map, unit: "", dec: 0)
-  w = 880
-  h = 400
-  pad_l = 70
-  pad_r = 30
-  pad_t = 78
-  pad_b = 62
+  w = 1000
+  h = 460
+  pad_l = 74
+  pad_r = 32
+  pad_t = 82
+  pad_b = 96
   plot_w = w - pad_l - pad_r
   plot_h = h - pad_t - pad_b
 
+  short_names = {
+    "emery-skill" => "Emery",
+    "rust" => "Rust",
+    "go" => "Go",
+    "blood" => "Blood",
+    "typescript" => "TS",
+    "ruby" => "Ruby",
+    "python" => "Python"
+  }
+
   all_vals = values_map.values.compact
-  max_v = (all_vals.max || 1.0) * 1.15
+  max_v = (all_vals.max || 1.0) * 1.18
   max_v = 1.0 if max_v <= 0
 
-  group_w = plot_w.to_f / tasks.size
-  bar_gap = 8
-  inner_w = group_w * 0.72
-  bar_w = (inner_w - bar_gap * (arms.size - 1)) / arms.size
+  group_gap = 28.0
+  group_w = (plot_w - group_gap * (tasks.size - 1)) / tasks.size
+  bar_gap = 6.0
+  bar_w = (group_w - bar_gap * (arms.size - 1)) / arms.size
 
   svg = []
   svg << %(<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 #{w} #{h}" width="#{w}" height="#{h}" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #ffffff;">)
   svg << %(<rect width="#{w}" height="#{h}" fill="#ffffff" rx="8"/>)
-  svg << %(<text x="#{pad_l}" y="32" font-size="20" font-weight="700" fill="#0f172a">#{title}</text>)
-  svg << %(<text x="#{pad_l}" y="52" font-size="13" fill="#475569">#{subtitle}</text>)
+  svg << %(<text x="#{pad_l}" y="32" font-size="20" font-weight="700" fill="#0f172a">#{xml_esc(title)}</text>)
+  svg << %(<text x="#{pad_l}" y="52" font-size="13" fill="#475569">#{xml_esc(subtitle)}</text>)
 
-  # Legend
-  lx = w - pad_r - arms.size * 92
-  arms.each_with_index do |arm, i|
-    x = lx + i * 92
-    svg << %(<rect x="#{x}" y="20" width="12" height="12" rx="2" fill="#{ARM_COLORS[arm] || '#64748b'}"/>)
-    svg << %(<text x="#{x + 18}" y="31" font-size="12" font-weight="600" fill="#1e293b">#{ARM_LABELS[arm]}</text>)
-  end
+  # Plot backdrop
+  svg << %(<rect x="#{pad_l}" y="#{pad_t}" width="#{plot_w}" height="#{plot_h}" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>)
 
   # Grid lines
-  4.times do |i|
-    frac = i / 3.0
+  5.times do |i|
+    frac = i / 4.0
     y = pad_t + plot_h * (1.0 - frac)
     val = max_v * frac
-    svg << %(<line x1="#{pad_l}" y1="#{y.round(1)}" x2="#{w - pad_r}" y2="#{y.round(1)}" stroke="#e2e8f0" stroke-width="1"/>)
-    lbl = dec.zero? ? val.round.to_s : format("%.#{dec}f", val)
-    svg << %(<text x="#{pad_l - 10}" y="#{(y + 4).round(1)}" text-anchor="end" font-size="11" fill="#64748b">#{lbl}#{unit}</text>)
+    svg << %(<line x1="#{pad_l}" y1="#{y.round(1)}" x2="#{pad_l + plot_w}" y2="#{y.round(1)}" stroke="#e2e8f0" stroke-width="1"/>)
+    lbl = dec.zero? ? val.round.to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse : format("%.#{dec}f", val)
+    svg << %(<text x="#{pad_l - 10}" y="#{(y + 4).round(1)}" text-anchor="end" font-size="11" fill="#64748b">#{xml_esc(lbl)}#{xml_esc(unit)}</text>)
   end
 
   tasks.each_with_index do |task, ti|
-    gx = pad_l + ti * group_w + (group_w - inner_w) / 2.0
+    gx = pad_l + ti * (group_w + group_gap)
+
+    # Subtle separator between task groups
+    if ti > 0
+      sx = gx - group_gap / 2.0
+      svg << %(<line x1="#{sx.round(1)}" y1="#{pad_t}" x2="#{sx.round(1)}" y2="#{pad_t + plot_h}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,4"/>)
+    end
+
     arms.each_with_index do |arm, ai|
       v = values_map[[task, arm]] || 0.0
       bh = (v / max_v) * plot_h
       bx = gx + ai * (bar_w + bar_gap)
       by = pad_t + plot_h - bh
+      cx = bx + bar_w / 2.0
+
       svg << %(<rect x="#{bx.round(1)}" y="#{by.round(1)}" width="#{bar_w.round(1)}" height="#{bh.round(1)}" rx="3" fill="#{ARM_COLORS[arm] || '#64748b'}"/>)
-      lbl = dec.zero? ? v.round.to_s : format("%.#{dec}f", v)
-      svg << %(<text x="#{(bx + bar_w / 2.0).round(1)}" y="#{(by - 6).round(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">#{lbl}#{unit}</text>)
+
+      # Value label above bar (compact format so adjacent numbers never collide)
+      lbl = if !dec.zero?
+              format("%.1f", v)
+            elsif v >= 1000
+              format("%.1fk", v / 1000.0)
+            else
+              v.round.to_s
+            end
+      svg << %(<text x="#{cx.round(1)}" y="#{(by - 6).round(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">#{xml_esc(lbl)}</text>)
+
+      # Language name directly beneath every bar (angled cleanly at -38 deg)
+      sname = short_names[arm] || ARM_LABELS[arm] || arm
+      ly = pad_t + plot_h + 14
+      weight = arm == "emery-skill" ? "700" : "500"
+      lcol = arm == "emery-skill" ? "#be123c" : "#334155"
+      svg << %(<text x="#{cx.round(1)}" y="#{ly}" text-anchor="end" font-size="11" font-weight="#{weight}" fill="#{lcol}" transform="rotate(-38 #{cx.round(1)} #{ly})">#{xml_esc(sname)}</text>)
     end
-    cx = pad_l + ti * group_w + group_w / 2.0
-    svg << %(<text x="#{cx.round(1)}" y="#{h - 24}" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">#{task}</text>)
+
+    # Task group title at bottom center
+    tcx = gx + group_w / 2.0
+    svg << %(<text x="#{tcx.round(1)}" y="#{h - 14}" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">#{xml_esc(task)}</text>)
   end
 
   svg << %(</svg>)
@@ -263,11 +294,15 @@ def fmt_axis_val(val, unit)
   end
 end
 
-def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:, x_log: false, x_unit: "", y_unit: "")
-  w = 900
-  h = 490
+def boxes_overlap?(a, b, pad: 4)
+  !(a[2] + pad < b[0] || b[2] + pad < a[0] || a[3] + pad < b[1] || b[3] + pad < a[1])
+end
+
+def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:, x_log: false, x_unit: "", y_unit: "", native_zoom: false)
+  w = 960
+  h = 520
   pad_l = 92
-  pad_r = 56
+  pad_r = 46
   pad_t = 76
   pad_b = 72
   plot_w = w - pad_l - pad_r
@@ -276,23 +311,22 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:
   xs = points.map { |p| p[:x] }
   ys = points.map { |p| p[:y] }
 
-  # Both axes are inverted so LOWER raw values sit UP and to the RIGHT (better = top-right).
   if x_log
-    min_x = [xs.min * 0.72, 1.0].max
-    max_x = xs.max * 1.35
+    min_x = [xs.min * 0.68, 1.0].max
+    max_x = xs.max * 1.45
     tx = ->(v) { pad_l + ((Math.log10(max_x) - Math.log10(v)) / (Math.log10(max_x) - Math.log10(min_x))) * plot_w }
     mid_x_val = Math.sqrt(min_x * max_x)
     x_ticks = [2.0, 5.0, 10.0, 20.0, 50.0, 100.0, 200.0].select { |v| v >= min_x && v <= max_x }
   else
-    min_x = [xs.min * 0.80, 0.0].max
-    max_x = xs.max * 1.15
+    min_x = [xs.min * 0.78, 0.0].max
+    max_x = xs.max * 1.18
     tx = ->(v) { pad_l + ((max_x - v) / (max_x - min_x)) * plot_w }
     mid_x_val = (min_x + max_x) / 2.0
     x_ticks = 5.times.map { |i| max_x - (max_x - min_x) * i / 4.0 }
   end
 
-  min_y = [ys.min * 0.78, 0.0].max
-  max_y = ys.max * 1.15
+  min_y = [ys.min * 0.74, 0.0].max
+  max_y = ys.max * 1.18
   ty = ->(v) { pad_t + ((v - min_y) / (max_y - min_y)) * plot_h }
   mid_y_val = (min_y + max_y) / 2.0
 
@@ -312,7 +346,7 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:
   svg << %(<rect x="#{pad_l}" y="#{pad_t}" width="#{plot_w}" height="#{plot_h}" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>)
   svg << %(<rect x="#{qx.round(1)}" y="#{pad_t}" width="#{(pad_l + plot_w - qx).round(1)}" height="#{(qy - pad_t).round(1)}" fill="#ecfdf5" fill-opacity="0.75"/>)
 
-  # Grid lines (Y: top = min_y, bottom = max_y)
+  # Grid lines (Y)
   5.times do |i|
     frac = i / 4.0
     val = min_y + (max_y - min_y) * frac
@@ -321,7 +355,7 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:
     svg << %(<text x="#{pad_l - 10}" y="#{(y + 4).round(1)}" text-anchor="end" font-size="11" fill="#64748b">#{xml_esc(fmt_axis_val(val, y_unit))}</text>)
   end
 
-  # Grid lines (X: left = max_x, right = min_x)
+  # Grid lines (X)
   x_ticks.each do |val|
     x = tx.call(val)
     svg << %(<line x1="#{x.round(1)}" y1="#{pad_t}" x2="#{x.round(1)}" y2="#{pad_t + plot_h}" stroke="#e2e8f0" stroke-width="1"/>)
@@ -334,7 +368,11 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:
 
   # Quadrant corner labels
   svg << %(<text x="#{pad_l + 12}" y="#{pad_t + 20}" font-size="11" font-weight="600" fill="#64748b">#{xml_esc(quadrants[:tl])}</text>)
-  svg << %(<text x="#{pad_l + plot_w - 12}" y="#{pad_t + 20}" text-anchor="end" font-size="12" font-weight="700" fill="#047857">#{xml_esc(quadrants[:tr])} ↗</text>)
+  if native_zoom
+    svg << %(<text x="#{(qx + 12).round(1)}" y="#{pad_t + 20}" text-anchor="start" font-size="12" font-weight="700" fill="#047857">#{xml_esc(quadrants[:tr])} ↗</text>)
+  else
+    svg << %(<text x="#{pad_l + plot_w - 12}" y="#{pad_t + 20}" text-anchor="end" font-size="12" font-weight="700" fill="#047857">#{xml_esc(quadrants[:tr])} ↗</text>)
+  end
   svg << %(<text x="#{pad_l + 12}" y="#{pad_t + plot_h - 10}" font-size="11" font-weight="600" fill="#94a3b8">#{xml_esc(quadrants[:bl])}</text>)
   svg << %(<text x="#{pad_l + plot_w - 12}" y="#{pad_t + plot_h - 10}" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">#{xml_esc(quadrants[:br])}</text>)
 
@@ -343,46 +381,202 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:
   svg << %(<text x="22" y="#{(pad_t + plot_h / 2.0).round(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b" transform="rotate(-90 22 #{(pad_t + plot_h / 2.0).round(1)})">#{xml_esc(y_label)}</text>)
 
   # Solid Pareto frontier polyline
+  frontier_segments = []
   if frontier.size >= 2
-    line_pts = frontier.map { |p| "#{tx.call(p[:x]).round(1)},#{ty.call(p[:y]).round(1)}" }.join(" ")
+    f_coords = frontier.map { |p| [tx.call(p[:x]), ty.call(p[:y])] }
+    f_coords.each_cons(2) { |a, b| frontier_segments << [a[0], a[1], b[0], b[1]] }
+    line_pts = f_coords.map { |x, y| "#{x.round(1)},#{y.round(1)}" }.join(" ")
     svg << %(<polyline points="#{line_pts}" fill="none" stroke="#0f172a" stroke-width="2.2"/>)
-    p0 = frontier[0]
-    p1 = frontier[1]
-    mx = (tx.call(p0[:x]) + tx.call(p1[:x])) / 2.0
-    my = (ty.call(p0[:y]) + ty.call(p1[:y])) / 2.0 - 12
-    svg << %(<text x="#{mx.round(1)}" y="#{my.round(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Pareto frontier</text>)
   end
 
-  # Plot points with clean label placement
-  offsets = {
-    "ruby" => [14, -12],
-    "python" => [14, 18],
-    "typescript" => [14, -12],
-    "go" => [-14, -18],
-    "emery-skill" => [-14, -14],
-    "blood" => [-14, 22],
-    "rust" => [14, 8]
-  }
-  points.each do |p|
+  # Helper: does a label box come close to any Pareto frontier line segment?
+  hits_frontier = lambda do |box|
+    bx0, by0, bx1, by1 = box[0] - 4, box[1] - 4, box[2] + 4, box[3] + 4
+    frontier_segments.any? do |x1, y1, x2, y2|
+      (0..14).any? do |k|
+        t = k / 14.0
+        px = x1 + (x2 - x1) * t
+        py = y1 + (y2 - y1) * t
+        px >= bx0 && px <= bx1 && py >= by0 && py <= by1
+      end
+    end
+  end
+
+  # Reserve obstacle boxes: quadrant corner labels + all plotted dots
+  placed_boxes = [
+    [pad_l + 6, pad_t + 4, pad_l + 190, pad_t + 28],
+    native_zoom ? [qx + 8, pad_t + 4, qx + 250, pad_t + 28] : [pad_l + plot_w - 230, pad_t + 4, pad_l + plot_w - 4, pad_t + 28],
+    [pad_l + 6, pad_t + plot_h - 28, pad_l + 190, pad_t + plot_h - 4],
+    [pad_l + plot_w - 210, pad_t + plot_h - 28, pad_l + plot_w - 4, pad_t + plot_h - 4]
+  ]
+
+  # Optional inset zoom-in box for native memory cluster (bottom-right empty area)
+  native_arms = %w[emery-skill rust go blood]
+  if native_zoom
+    ix, iy, iw, ih = pad_l + plot_w - 370, pad_t + plot_h - 210, 350, 172
+    placed_boxes << [ix - 8, iy - 8, ix + iw + 8, iy + ih + 8]
+  end
+
+  dot_coords = points.map do |p|
     cx = tx.call(p[:x])
     cy = ty.call(p[:y])
+    placed_boxes << [cx - 13, cy - 13, cx + 13, cy + 13]
+    [p, cx, cy]
+  end
+
+  # Draw dots
+  dot_coords.each do |p, cx, cy|
     col = ARM_COLORS[p[:arm]] || "#64748b"
     on_f = frontier_arms.include?(p[:arm])
-
-    svg << %(<circle cx="#{cx.round(1)}" cy="#{cy.round(1)}" r="#{on_f ? 9 : 7}" fill="#{col}" stroke="#ffffff" stroke-width="2.5"/>)
+    svg << %(<circle cx="#{cx.round(1)}" cy="#{cy.round(1)}" r="#{on_f ? 8.5 : 6.5}" fill="#{col}" stroke="#ffffff" stroke-width="2.5"/>)
     if on_f
-      svg << %(<circle cx="#{cx.round(1)}" cy="#{cy.round(1)}" r="12" fill="none" stroke="#{col}" stroke-width="1.5" stroke-opacity="0.45"/>)
+      svg << %(<circle cx="#{cx.round(1)}" cy="#{cy.round(1)}" r="11.5" fill="none" stroke="#{col}" stroke-width="1.5" stroke-opacity="0.45"/>)
+    end
+  end
+
+  # Collision-free label placement (skip native cluster labels on main plot when zoomed inset shows them)
+  dot_coords.each do |p, cx, cy|
+    next if native_zoom && native_arms.include?(p[:arm])
+
+    name = ARM_LABELS[p[:arm]]
+    detail = p[:detail]
+    bw = [name.length * 8.2, detail.length * 6.5].max + 10
+    bh = 30.0
+
+    # Candidate offsets: [dx, dy, anchor]
+    candidates = [
+      [16, -10, "start"], [-16, -10, "end"],
+      [16, 20, "start"], [-16, 20, "end"],
+      [0, -30, "middle"], [0, 32, "middle"],
+      [24, -36, "start"], [-24, -36, "end"],
+      [24, 38, "start"], [-24, 38, "end"],
+      [-36, -12, "end"], [36, -12, "start"],
+      [-36, 24, "end"], [36, 24, "start"],
+      [-28, -54, "end"], [28, -54, "start"],
+      [-28, 54, "end"], [28, 54, "start"],
+      [-64, -28, "end"], [64, -28, "start"],
+      [-64, 34, "end"], [64, 34, "start"],
+      [-86, -46, "end"], [-86, 48, "end"],
+      [86, -46, "start"], [86, 48, "start"]
+    ]
+
+    # Prefer zero box overlap AND zero frontier-line crossing; then allow frontier crossing if needed
+    chosen = nil
+    [true, false].each do |avoid_frontier|
+      break if chosen
+      candidates.each do |dx, dy, anchor|
+        lx = cx + dx
+        ly = cy + dy
+        x0 = case anchor
+             when "start" then lx
+             when "end" then lx - bw
+             else lx - bw / 2.0
+             end
+        box = [x0, ly - 13, x0 + bw, ly + 17]
+        next if box[0] < pad_l + 4 || box[2] > pad_l + plot_w - 4 || box[1] < pad_t + 4 || box[3] > pad_t + plot_h - 4
+        next if placed_boxes.any? { |ob| boxes_overlap?(box, ob, pad: 5) }
+        next if avoid_frontier && hits_frontier.call(box)
+
+        chosen = [lx, ly, anchor, box]
+        break
+      end
     end
 
-    dx, dy = offsets[p[:arm]] || [12, -10]
-    if cx + dx > pad_l + plot_w - 110 && dx > 0
-      dx = -14
-    elsif cx + dx < pad_l + 110 && dx < 0
-      dx = 14
+    # Fallback if crowded: pick candidate with minimum overlap
+    unless chosen
+      best = candidates.min_by do |dx, dy, anchor|
+        lx = cx + dx
+        ly = cy + dy
+        x0 = anchor == "start" ? lx : (anchor == "end" ? lx - bw : lx - bw / 2.0)
+        box = [x0, ly - 13, x0 + bw, ly + 17]
+        oob = (box[0] < pad_l ? 100 : 0) + (box[2] > pad_l + plot_w ? 100 : 0) + (box[1] < pad_t ? 100 : 0) + (box[3] > pad_t + plot_h ? 100 : 0)
+        oob + placed_boxes.count { |ob| boxes_overlap?(box, ob, pad: 2) } * 10 + (hits_frontier.call(box) ? 3 : 0)
+      end
+      dx, dy, anchor = best
+      lx = (cx + dx).clamp(pad_l + 8, pad_l + plot_w - 8)
+      ly = (cy + dy).clamp(pad_t + 20, pad_t + plot_h - 20)
+      x0 = anchor == "start" ? lx : (anchor == "end" ? lx - bw : lx - bw / 2.0)
+      chosen = [lx, ly, anchor, [x0, ly - 13, x0 + bw, ly + 17]]
     end
-    anchor = dx < 0 ? "end" : "start"
-    svg << %(<text x="#{(cx + dx).round(1)}" y="#{(cy + dy).round(1)}" text-anchor="#{anchor}" font-size="13" font-weight="700" fill="#0f172a">#{xml_esc(ARM_LABELS[p[:arm]])}</text>)
-    svg << %(<text x="#{(cx + dx).round(1)}" y="#{(cy + dy + 15).round(1)}" text-anchor="#{anchor}" font-size="11" fill="#475569">#{xml_esc(p[:detail])}</text>)
+
+    lx, ly, anchor, box = chosen
+    placed_boxes << box
+
+    # Draw subtle leader line from circle edge to box edge if label moved away from dot
+    tx_end = anchor == "start" ? box[0] - 3 : (anchor == "end" ? box[2] + 3 : (box[0] + box[2]) / 2.0)
+    ty_end = if anchor == "middle"
+               (box[1] > cy) ? box[1] - 2 : box[3] + 2
+             else
+               (box[1] + box[3]) / 2.0
+             end
+    dist = Math.hypot(tx_end - cx, ty_end - cy)
+    if dist > 22
+      r_start = frontier_arms.include?(p[:arm]) ? 12.0 : 8.0
+      sx = cx + (tx_end - cx) * (r_start / dist)
+      sy = cy + (ty_end - cy) * (r_start / dist)
+      svg << %(<line x1="#{sx.round(1)}" y1="#{sy.round(1)}" x2="#{tx_end.round(1)}" y2="#{ty_end.round(1)}" stroke="#94a3b8" stroke-width="1"/>)
+    end
+
+    col = p[:arm] == "emery-skill" ? "#be123c" : "#0f172a"
+    svg << %(<text x="#{lx.round(1)}" y="#{ly.round(1)}" text-anchor="#{anchor}" font-size="13" font-weight="700" fill="#{col}">#{xml_esc(name)}</text>)
+    svg << %(<text x="#{lx.round(1)}" y="#{(ly + 14).round(1)}" text-anchor="#{anchor}" font-size="11" fill="#475569">#{xml_esc(detail)}</text>)
+  end
+
+  # Render inset zoom box for the native cluster on Peak Memory vs Runtime Speed
+  if native_zoom
+    npts = points.select { |p| native_arms.include?(p[:arm]) }
+    if npts.any?
+      # Dashed highlight box around the native cluster in main plot
+      ncx = npts.map { |p| tx.call(p[:x]) }
+      ncy = npts.map { |p| ty.call(p[:y]) }
+      bx0, by0 = ncx.min - 16, ncy.min - 16
+      bx1, by1 = ncx.max + 16, ncy.max + 16
+      svg << %(<rect x="#{bx0.round(1)}" y="#{by0.round(1)}" width="#{(bx1 - bx0).round(1)}" height="#{(by1 - by0).round(1)}" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,3" rx="4"/>)
+
+      ix, iy, iw, ih = pad_l + plot_w - 370, pad_t + plot_h - 210, 350, 172
+      svg << %(<line x1="#{bx0.round(1)}" y1="#{by1.round(1)}" x2="#{ix}" y2="#{iy}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>)
+      svg << %(<line x1="#{bx1.round(1)}" y1="#{by1.round(1)}" x2="#{ix + iw}" y2="#{iy}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>)
+
+      svg << %(<rect x="#{ix}" y="#{iy}" width="#{iw}" height="#{ih}" fill="#ffffff" stroke="#64748b" stroke-width="1.2" rx="6"/>)
+      svg << %(<text x="#{ix + 12}" y="#{iy + 20}" font-size="11.5" font-weight="700" fill="#0f172a">Zoom: Native Cluster (12.0 to 12.1 MB RSS)</text>)
+
+      # Horizontal layout inside inset ordered by speed (slower left -> faster right)
+      sorted_n = npts.sort_by { |p| -p[:x] }
+      z_min_x = sorted_n.map { |p| p[:x] }.min * 0.92
+      z_max_x = sorted_n.map { |p| p[:x] }.max * 1.08
+      z_tx = ->(v) { ix + 34 + ((z_max_x - v) / [z_max_x - z_min_x, 0.01].max) * (iw - 102) }
+      base_y = iy + 96
+      svg << %(<line x1="#{ix + 18}" y1="#{base_y}" x2="#{ix + iw - 18}" y2="#{base_y}" stroke="#e2e8f0" stroke-width="1.5"/>)
+      svg << %(<text x="#{ix + iw - 16}" y="#{iy + ih - 10}" text-anchor="end" font-size="10" fill="#64748b">faster →</text>)
+
+      # Clean non-overlapping label placement for the 4 native dots:
+      # idx 0 (Go): centered above; idx 1 (Emery): below-left; idx 2 (Rust): centered above; idx 3 (Blood): below-right
+      sorted_n.each_with_index do |p, idx|
+        zx = z_tx.call(p[:x])
+        col = ARM_COLORS[p[:arm]] || "#64748b"
+        svg << %(<circle cx="#{zx.round(1)}" cy="#{base_y}" r="7" fill="#{col}" stroke="#ffffff" stroke-width="2"/>)
+        lcol = p[:arm] == "emery-skill" ? "#be123c" : "#0f172a"
+        case idx
+        when 0, 2
+          ly = base_y - 30
+          svg << %(<line x1="#{zx.round(1)}" y1="#{base_y - 7}" x2="#{zx.round(1)}" y2="#{ly + 15}" stroke="#cbd5e1" stroke-width="1"/>)
+          svg << %(<text x="#{zx.round(1)}" y="#{ly}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#{lcol}">#{xml_esc(ARM_LABELS[p[:arm]])}</text>)
+          svg << %(<text x="#{zx.round(1)}" y="#{ly + 13}" text-anchor="middle" font-size="10" fill="#475569">#{format('%.1f', p[:x])} ms</text>)
+        when 1
+          lx = zx - 16
+          ly = base_y + 28
+          svg << %(<line x1="#{(zx - 4).round(1)}" y1="#{base_y + 6}" x2="#{(lx + 4).round(1)}" y2="#{ly - 10}" stroke="#cbd5e1" stroke-width="1"/>)
+          svg << %(<text x="#{lx.round(1)}" y="#{ly}" text-anchor="end" font-size="11.5" font-weight="700" fill="#{lcol}">#{xml_esc(ARM_LABELS[p[:arm]])}</text>)
+          svg << %(<text x="#{lx.round(1)}" y="#{ly + 13}" text-anchor="end" font-size="10" fill="#475569">#{format('%.1f', p[:x])} ms</text>)
+        else
+          lx = zx + 16
+          ly = base_y + 28
+          svg << %(<line x1="#{(zx + 4).round(1)}" y1="#{base_y + 6}" x2="#{(lx - 4).round(1)}" y2="#{ly - 10}" stroke="#cbd5e1" stroke-width="1"/>)
+          svg << %(<text x="#{lx.round(1)}" y="#{ly}" text-anchor="start" font-size="11.5" font-weight="700" fill="#{lcol}">#{xml_esc(ARM_LABELS[p[:arm]])}</text>)
+          svg << %(<text x="#{lx.round(1)}" y="#{ly + 13}" text-anchor="start" font-size="10" fill="#475569">#{format('%.1f', p[:x])} ms</text>)
+        end
+      end
+    end
   end
 
   svg << %(</svg>)
@@ -499,7 +693,7 @@ if opts[:charts]
     "Peak Memory (MB, less ↑)",
     pareto_prod_pts,
     quadrants: { tl: "Low Memory, Slower", tr: "Fast & Lean (Zero-Cost Native)", bl: "Slower & High Memory", br: "Fast, High Memory" },
-    x_log: true, x_unit: "ms", y_unit: "MB"
+    x_log: true, x_unit: "ms", y_unit: "MB", native_zoom: true
   )
 
   write_pareto_svg(

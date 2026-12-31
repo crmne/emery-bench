@@ -1,57 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" width="900" height="490" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #ffffff;">
-<rect width="900" height="490" fill="#ffffff" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #ffffff;">
+<rect width="960" height="520" fill="#ffffff" rx="8"/>
 <text x="92" y="32" font-size="20" font-weight="700" fill="#0f172a">Peak Memory vs. Runtime Speed</text>
 <text x="92" y="52" font-size="13" fill="#475569">Geometric-mean runtime across tasks (ms, log scale) vs. median peak RSS memory (210 sessions)</text>
-<rect x="92" y="76" width="752" height="342" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="468.0" y="76" width="376.0" height="171.0" fill="#ecfdf5" fill-opacity="0.75"/>
-<line x1="92" y1="76.0" x2="844" y2="76.0" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="92" y="76" width="822" height="372" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="503.0" y="76" width="411.0" height="186.0" fill="#ecfdf5" fill-opacity="0.75"/>
+<line x1="92" y1="76.0" x2="914" y2="76.0" stroke="#e2e8f0" stroke-width="1"/>
 <text x="82" y="80.0" text-anchor="end" font-size="11" fill="#64748b">9 MB</text>
-<line x1="92" y1="161.5" x2="844" y2="161.5" stroke="#e2e8f0" stroke-width="1"/>
-<text x="82" y="165.5" text-anchor="end" font-size="11" fill="#64748b">21 MB</text>
-<line x1="92" y1="247.0" x2="844" y2="247.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="82" y="251.0" text-anchor="end" font-size="11" fill="#64748b">33 MB</text>
-<line x1="92" y1="332.5" x2="844" y2="332.5" stroke="#e2e8f0" stroke-width="1"/>
-<text x="82" y="336.5" text-anchor="end" font-size="11" fill="#64748b">45 MB</text>
-<line x1="92" y1="418.0" x2="844" y2="418.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="82" y="422.0" text-anchor="end" font-size="11" fill="#64748b">56 MB</text>
-<line x1="765.3" y1="76" x2="765.3" y2="418" stroke="#e2e8f0" stroke-width="1"/>
-<text x="765.3" y="438" text-anchor="middle" font-size="11" fill="#64748b">5.0 ms</text>
-<line x1="610.4" y1="76" x2="610.4" y2="418" stroke="#e2e8f0" stroke-width="1"/>
-<text x="610.4" y="438" text-anchor="middle" font-size="11" fill="#64748b">10 ms</text>
-<line x1="455.6" y1="76" x2="455.6" y2="418" stroke="#e2e8f0" stroke-width="1"/>
-<text x="455.6" y="438" text-anchor="middle" font-size="11" fill="#64748b">20 ms</text>
-<line x1="250.9" y1="76" x2="250.9" y2="418" stroke="#e2e8f0" stroke-width="1"/>
-<text x="250.9" y="438" text-anchor="middle" font-size="11" fill="#64748b">50 ms</text>
-<line x1="96.0" y1="76" x2="96.0" y2="418" stroke="#e2e8f0" stroke-width="1"/>
-<text x="96.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">100 ms</text>
-<line x1="468.0" y1="76" x2="468.0" y2="418" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,4"/>
-<line x1="92" y1="247.0" x2="844" y2="247.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,4"/>
+<line x1="92" y1="169.0" x2="914" y2="169.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="82" y="173.0" text-anchor="end" font-size="11" fill="#64748b">21 MB</text>
+<line x1="92" y1="262.0" x2="914" y2="262.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="82" y="266.0" text-anchor="end" font-size="11" fill="#64748b">33 MB</text>
+<line x1="92" y1="355.0" x2="914" y2="355.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="82" y="359.0" text-anchor="end" font-size="11" fill="#64748b">46 MB</text>
+<line x1="92" y1="448.0" x2="914" y2="448.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="82" y="452.0" text-anchor="end" font-size="11" fill="#64748b">58 MB</text>
+<line x1="817.7" y1="76" x2="817.7" y2="448" stroke="#e2e8f0" stroke-width="1"/>
+<text x="817.7" y="468" text-anchor="middle" font-size="11" fill="#64748b">5.0 ms</text>
+<line x1="654.7" y1="76" x2="654.7" y2="448" stroke="#e2e8f0" stroke-width="1"/>
+<text x="654.7" y="468" text-anchor="middle" font-size="11" fill="#64748b">10 ms</text>
+<line x1="491.6" y1="76" x2="491.6" y2="448" stroke="#e2e8f0" stroke-width="1"/>
+<text x="491.6" y="468" text-anchor="middle" font-size="11" fill="#64748b">20 ms</text>
+<line x1="276.1" y1="76" x2="276.1" y2="448" stroke="#e2e8f0" stroke-width="1"/>
+<text x="276.1" y="468" text-anchor="middle" font-size="11" fill="#64748b">50 ms</text>
+<line x1="113.0" y1="76" x2="113.0" y2="448" stroke="#e2e8f0" stroke-width="1"/>
+<text x="113.0" y="468" text-anchor="middle" font-size="11" fill="#64748b">100 ms</text>
+<line x1="503.0" y1="76" x2="503.0" y2="448" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,4"/>
+<line x1="92" y1="262.0" x2="914" y2="262.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,4"/>
 <text x="104" y="96" font-size="11" font-weight="600" fill="#64748b">Low Memory, Slower</text>
-<text x="832" y="96" text-anchor="end" font-size="12" font-weight="700" fill="#047857">Fast &amp; Lean (Zero-Cost Native) ↗</text>
-<text x="104" y="408" font-size="11" font-weight="600" fill="#94a3b8">Slower &amp; High Memory</text>
-<text x="832" y="408" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">Fast, High Memory</text>
-<text x="468.0" y="472" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Runtime (ms, faster →)</text>
-<text x="22" y="247.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b" transform="rotate(-90 22 247.0)">Peak Memory (MB, less ↑)</text>
-<circle cx="759.6" cy="95.3" r="7" fill="#E11D48" stroke="#ffffff" stroke-width="2.5"/>
-<text x="745.6" y="81.3" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Emery</text>
-<text x="745.6" y="96.3" text-anchor="end" font-size="11" fill="#475569">5.1 ms, 12.1 MB</text>
-<circle cx="762.9" cy="95.3" r="7" fill="#D97706" stroke="#ffffff" stroke-width="2.5"/>
-<text x="748.9" y="103.3" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Rust</text>
-<text x="748.9" y="118.3" text-anchor="end" font-size="11" fill="#475569">5.1 ms, 12.1 MB</text>
-<circle cx="688.2" cy="95.3" r="7" fill="#06B6D4" stroke="#ffffff" stroke-width="2.5"/>
-<text x="674.2" y="77.3" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Go</text>
-<text x="674.2" y="92.3" text-anchor="end" font-size="11" fill="#475569">7.1 ms, 12.1 MB</text>
-<circle cx="770.6" cy="95.3" r="9" fill="#7C3AED" stroke="#ffffff" stroke-width="2.5"/>
-<circle cx="770.6" cy="95.3" r="12" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-opacity="0.45"/>
-<text x="756.6" y="117.3" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Blood</text>
-<text x="756.6" y="132.3" text-anchor="end" font-size="11" fill="#475569">4.9 ms, 12.1 MB</text>
-<circle cx="403.2" cy="348.7" r="7" fill="#2563EB" stroke="#ffffff" stroke-width="2.5"/>
-<text x="417.2" y="336.7" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">TypeScript</text>
-<text x="417.2" y="351.7" text-anchor="start" font-size="11" fill="#475569">25.3 ms, 46.9 MB</text>
-<circle cx="167.0" cy="147.9" r="7" fill="#DC2626" stroke="#ffffff" stroke-width="2.5"/>
-<text x="181.0" y="135.9" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Ruby</text>
-<text x="181.0" y="150.9" text-anchor="start" font-size="11" fill="#475569">72.8 ms, 19.3 MB</text>
-<circle cx="159.1" cy="364.5" r="7" fill="#16A34A" stroke="#ffffff" stroke-width="2.5"/>
-<text x="173.1" y="382.5" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Python</text>
-<text x="173.1" y="397.5" text-anchor="start" font-size="11" fill="#475569">75.4 ms, 49.1 MB</text>
+<text x="515.0" y="96" text-anchor="start" font-size="12" font-weight="700" fill="#047857">Fast &amp; Lean (Zero-Cost Native) ↗</text>
+<text x="104" y="438" font-size="11" font-weight="600" fill="#94a3b8">Slower &amp; High Memory</text>
+<text x="902" y="438" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">Fast, High Memory</text>
+<text x="503.0" y="502" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Runtime (ms, faster →)</text>
+<text x="22" y="262.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b" transform="rotate(-90 22 262.0)">Peak Memory (MB, less ↑)</text>
+<circle cx="811.7" cy="99.9" r="6.5" fill="#E11D48" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="815.2" cy="99.8" r="6.5" fill="#D97706" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="736.5" cy="99.9" r="6.5" fill="#06B6D4" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="823.3" cy="99.8" r="8.5" fill="#7C3AED" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="823.3" cy="99.8" r="11.5" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-opacity="0.45"/>
+<circle cx="436.5" cy="364.5" r="6.5" fill="#2563EB" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="187.8" cy="154.8" r="6.5" fill="#DC2626" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="179.4" cy="380.9" r="6.5" fill="#16A34A" stroke="#ffffff" stroke-width="2.5"/>
+<text x="436.5" y="396.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">TypeScript</text>
+<text x="436.5" y="410.5" text-anchor="middle" font-size="11" fill="#475569">25.3 ms, 46.9 MB</text>
+<text x="187.8" y="186.8" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Ruby</text>
+<text x="187.8" y="200.8" text-anchor="middle" font-size="11" fill="#475569">72.8 ms, 19.3 MB</text>
+<line x1="183.6" y1="374.1" x2="200.4" y2="346.9" stroke="#94a3b8" stroke-width="1"/>
+<text x="203.4" y="344.9" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Python</text>
+<text x="203.4" y="358.9" text-anchor="start" font-size="11" fill="#475569">75.4 ms, 49.1 MB</text>
+<rect x="720.5" y="83.8" width="118.8" height="32.0" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,3" rx="4"/>
+<line x1="720.5" y1="115.9" x2="544" y2="238" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="839.3" y1="115.9" x2="894" y2="238" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="544" y="238" width="350" height="172" fill="#ffffff" stroke="#64748b" stroke-width="1.2" rx="6"/>
+<text x="556" y="258" font-size="11.5" font-weight="700" fill="#0f172a">Zoom: Native Cluster (12.0 to 12.1 MB RSS)</text>
+<line x1="562" y1="334" x2="876" y2="334" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="878" y="400" text-anchor="end" font-size="10" fill="#64748b">faster →</text>
+<circle cx="622.7" cy="334" r="7" fill="#06B6D4" stroke="#ffffff" stroke-width="2"/>
+<line x1="622.7" y1="327" x2="622.7" y2="319" stroke="#cbd5e1" stroke-width="1"/>
+<text x="622.7" y="304" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Go</text>
+<text x="622.7" y="317" text-anchor="middle" font-size="10" fill="#475569">7.1 ms</text>
+<circle cx="775.6" cy="334" r="7" fill="#E11D48" stroke="#ffffff" stroke-width="2"/>
+<line x1="771.6" y1="340" x2="763.6" y2="352" stroke="#cbd5e1" stroke-width="1"/>
+<text x="759.6" y="362" text-anchor="end" font-size="11.5" font-weight="700" fill="#be123c">Emery</text>
+<text x="759.6" y="375" text-anchor="end" font-size="10" fill="#475569">5.1 ms</text>
+<circle cx="781.6" cy="334" r="7" fill="#D97706" stroke="#ffffff" stroke-width="2"/>
+<line x1="781.6" y1="327" x2="781.6" y2="319" stroke="#cbd5e1" stroke-width="1"/>
+<text x="781.6" y="304" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Rust</text>
+<text x="781.6" y="317" text-anchor="middle" font-size="10" fill="#475569">5.1 ms</text>
+<circle cx="795.1" cy="334" r="7" fill="#7C3AED" stroke="#ffffff" stroke-width="2"/>
+<line x1="799.1" y1="340" x2="807.1" y2="352" stroke="#cbd5e1" stroke-width="1"/>
+<text x="811.1" y="362" text-anchor="start" font-size="11.5" font-weight="700" fill="#0f172a">Blood</text>
+<text x="811.1" y="375" text-anchor="start" font-size="10" fill="#475569">4.9 ms</text>
 </svg>
