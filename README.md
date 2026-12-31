@@ -12,37 +12,37 @@ All five quadrant plots below put **better up and to the right**. The solid blac
 
 ### 1. Lines of Code vs. Runtime Speed
 
-![Lines of Code vs. Runtime Speed](https://raw.githubusercontent.com/crmne/emery-bench/9d6718d/charts/pareto_code_vs_speed.svg)
+![Lines of Code vs. Runtime Speed](https://raw.githubusercontent.com/crmne/emery-bench/0556870/charts/pareto_code_vs_speed.svg)
 
 Emery lands alone in the top-right quadrant: **142 median SLOC** at **5.1 ms** geometric-mean runtime. That is within 10 lines of Ruby (`132`) and Python (`134`), smaller than TypeScript (`154`), and 33% to 37% smaller than Rust (`213`), Blood (`217`), and Go (`226`), while running at native Rust speed (14x faster than Ruby, 15x faster than Python, and 5x faster than Bun).
 
 ### 2. Agent Output Tokens vs. Runtime Speed
 
-![Agent Output Tokens vs. Runtime Speed](https://raw.githubusercontent.com/crmne/emery-bench/9d6718d/charts/pareto_tokens_vs_speed.svg)
+![Agent Output Tokens vs. Runtime Speed](https://raw.githubusercontent.com/crmne/emery-bench/0556870/charts/pareto_tokens_vs_speed.svg)
 
 Output tokens are what you pay for most directly when an agent writes code. Across all 210 sessions, Emery uses **4,981 median output tokens** across Phase 1 and Phase 2 combined, beating Go (`5,055`), Rust (`5,492`), and Blood (`6,471`) while keeping `0.0` median compile failures (compared to `2.0` for Blood).
 
 ### 3. Peak Memory vs. Runtime Speed
 
-![Peak Memory vs. Runtime Speed](https://raw.githubusercontent.com/crmne/emery-bench/9d6718d/charts/pareto_speed_vs_memory.svg)
+![Peak Memory vs. Runtime Speed](https://raw.githubusercontent.com/crmne/emery-bench/0556870/charts/pareto_speed_vs_memory.svg)
 
 All four native compiled languages cluster tightly at **12.0 to 12.1 MB peak RSS** (the inset zooms into that cluster), roughly 4x leaner than TypeScript/Bun (`46.9 MB`) and Python (`49.1 MB`).
 
 ### 4. Output Tokens vs. Lines of Code, and the Novelty Tax
 
-![Agent Output Tokens vs. Lines of Code](https://raw.githubusercontent.com/crmne/emery-bench/9d6718d/charts/pareto_tokens_vs_code.svg)
+![Agent Output Tokens vs. Lines of Code](https://raw.githubusercontent.com/crmne/emery-bench/0556870/charts/pareto_tokens_vs_code.svg)
 
-![Agent Active Time vs. Total Input Tokens](https://raw.githubusercontent.com/crmne/emery-bench/9d6718d/charts/pareto_novelty_tax.svg)
+![Agent Active Time vs. Total Input Tokens](https://raw.githubusercontent.com/crmne/emery-bench/0556870/charts/pareto_novelty_tax.svg)
 
 The fifth chart shows the real cost of a new language that is not yet in model pretraining weights. Both Emery (`370k` input tokens) and Blood (`589k` input tokens) carry a novelty tax compared to mainstream languages (`195k` to `259k`) because the agent has to read a language skill file (`SKILL.md`) before writing code. Because Emery's syntax mirrors Ruby and Rust, its skill file is only 3.5 KB, cutting the input-token penalty by 37% compared to Blood and eliminating Blood's compile-retry loop.
 
 ### 5. Per-Task Breakdown
 
-![Final Owned Code (SLOC)](https://raw.githubusercontent.com/crmne/emery-bench/9d6718d/charts/owned_code.svg)
+![Final Owned Code (SLOC)](https://raw.githubusercontent.com/crmne/emery-bench/0556870/charts/owned_code.svg)
 
-![Agent Output Tokens](https://raw.githubusercontent.com/crmne/emery-bench/9d6718d/charts/output_tokens.svg)
+![Agent Output Tokens](https://raw.githubusercontent.com/crmne/emery-bench/0556870/charts/output_tokens.svg)
 
-![Runtime Latency on Hidden Stress Workloads](https://raw.githubusercontent.com/crmne/emery-bench/9d6718d/charts/runtime_speed.svg)
+![Runtime Latency on Hidden Stress Workloads](https://raw.githubusercontent.com/crmne/emery-bench/0556870/charts/runtime_speed.svg)
 
 ---
 
