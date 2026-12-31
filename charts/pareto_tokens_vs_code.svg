@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" width="900" height="490" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #ffffff;">
 <rect width="900" height="490" fill="#ffffff" rx="8"/>
 <text x="92" y="32" font-size="20" font-weight="700" fill="#0f172a">Agent Output Tokens vs. Lines of Code</text>
-<text x="92" y="52" font-size="13" fill="#475569">Median final lines of code (SLOC) vs. median Phase 1+2 agent output tokens (168 sessions)</text>
+<text x="92" y="52" font-size="13" fill="#475569">Median final lines of code (SLOC) vs. median Phase 1+2 agent output tokens (210 sessions)</text>
 <rect x="92" y="76" width="752" height="342" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="468.0" y="76" width="376.0" height="171.0" fill="#ecfdf5" fill-opacity="0.75"/>
 <line x1="92" y1="76.0" x2="844" y2="76.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="82" y="80.0" text-anchor="end" font-size="11" fill="#64748b">2,681</text>
+<text x="82" y="80.0" text-anchor="end" font-size="11" fill="#64748b">2,948</text>
 <line x1="92" y1="161.5" x2="844" y2="161.5" stroke="#e2e8f0" stroke-width="1"/>
-<text x="82" y="165.5" text-anchor="end" font-size="11" fill="#64748b">3,847</text>
+<text x="82" y="165.5" text-anchor="end" font-size="11" fill="#64748b">4,071</text>
 <line x1="92" y1="247.0" x2="844" y2="247.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="82" y="251.0" text-anchor="end" font-size="11" fill="#64748b">5,013</text>
+<text x="82" y="251.0" text-anchor="end" font-size="11" fill="#64748b">5,195</text>
 <line x1="92" y1="332.5" x2="844" y2="332.5" stroke="#e2e8f0" stroke-width="1"/>
-<text x="82" y="336.5" text-anchor="end" font-size="11" fill="#64748b">6,179</text>
+<text x="82" y="336.5" text-anchor="end" font-size="11" fill="#64748b">6,318</text>
 <line x1="92" y1="418.0" x2="844" y2="418.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="82" y="422.0" text-anchor="end" font-size="11" fill="#64748b">7,345</text>
+<text x="82" y="422.0" text-anchor="end" font-size="11" fill="#64748b">7,442</text>
 <line x1="92.0" y1="76" x2="92.0" y2="418" stroke="#e2e8f0" stroke-width="1"/>
-<text x="92.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">231</text>
+<text x="92.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">260</text>
 <line x1="280.0" y1="76" x2="280.0" y2="418" stroke="#e2e8f0" stroke-width="1"/>
-<text x="280.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">196</text>
+<text x="280.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">221</text>
 <line x1="468.0" y1="76" x2="468.0" y2="418" stroke="#e2e8f0" stroke-width="1"/>
-<text x="468.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">161</text>
+<text x="468.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">183</text>
 <line x1="656.0" y1="76" x2="656.0" y2="418" stroke="#e2e8f0" stroke-width="1"/>
-<text x="656.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">126</text>
+<text x="656.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">144</text>
 <line x1="844.0" y1="76" x2="844.0" y2="418" stroke="#e2e8f0" stroke-width="1"/>
-<text x="844.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">90</text>
+<text x="844.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">106</text>
 <line x1="468.0" y1="76" x2="468.0" y2="418" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,4"/>
 <line x1="92" y1="247.0" x2="844" y2="247.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,4"/>
 <text x="104" y="96" font-size="11" font-weight="600" fill="#64748b">Fewer Tokens, More Code</text>
@@ -32,26 +32,26 @@
 <text x="832" y="408" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">Small Code, More Tokens</text>
 <text x="468.0" y="472" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Lines of Code (SLOC, fewer →)</text>
 <text x="22" y="247.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b" transform="rotate(-90 22 247.0)">Agent Output Tokens (fewer ↑)</text>
-<circle cx="595.0" cy="243.0" r="7" fill="#E11D48" stroke="#ffffff" stroke-width="2.5"/>
-<text x="581.0" y="229.0" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Emery</text>
-<text x="581.0" y="244.0" text-anchor="end" font-size="11" fill="#475569">137 SLOC, 4,958 tok</text>
-<circle cx="253.1" cy="266.8" r="7" fill="#D97706" stroke="#ffffff" stroke-width="2.5"/>
-<text x="267.1" y="274.8" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Rust</text>
-<text x="267.1" y="289.8" text-anchor="start" font-size="11" fill="#475569">201 SLOC, 5,283 tok</text>
-<circle cx="290.5" cy="233.8" r="7" fill="#06B6D4" stroke="#ffffff" stroke-width="2.5"/>
-<text x="276.5" y="215.8" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Go</text>
-<text x="276.5" y="230.8" text-anchor="end" font-size="11" fill="#475569">194 SLOC, 4,834 tok</text>
-<circle cx="365.3" cy="347.7" r="7" fill="#7C3AED" stroke="#ffffff" stroke-width="2.5"/>
-<text x="351.3" y="369.7" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Blood</text>
-<text x="351.3" y="384.7" text-anchor="end" font-size="11" fill="#475569">180 SLOC, 6,387 tok</text>
-<circle cx="549.6" cy="174.9" r="7" fill="#2563EB" stroke="#ffffff" stroke-width="2.5"/>
-<text x="563.6" y="162.9" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">TypeScript</text>
-<text x="563.6" y="177.9" text-anchor="start" font-size="11" fill="#475569">146 SLOC, 4,030 tok</text>
-<circle cx="723.3" cy="131.5" r="9" fill="#DC2626" stroke="#ffffff" stroke-width="2.5"/>
-<circle cx="723.3" cy="131.5" r="12" fill="none" stroke="#DC2626" stroke-width="1.5" stroke-opacity="0.45"/>
-<text x="709.3" y="119.5" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Ruby</text>
-<text x="709.3" y="134.5" text-anchor="end" font-size="11" fill="#475569">113 SLOC, 3,438 tok</text>
-<circle cx="696.5" cy="171.6" r="7" fill="#16A34A" stroke="#ffffff" stroke-width="2.5"/>
-<text x="710.5" y="189.6" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Python</text>
-<text x="710.5" y="204.6" text-anchor="start" font-size="11" fill="#475569">118 SLOC, 3,986 tok</text>
+<circle cx="666.6" cy="230.7" r="7" fill="#E11D48" stroke="#ffffff" stroke-width="2.5"/>
+<text x="652.6" y="216.7" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Emery</text>
+<text x="652.6" y="231.7" text-anchor="end" font-size="11" fill="#475569">142 SLOC, 4,981 tok</text>
+<circle cx="320.6" cy="269.6" r="7" fill="#D97706" stroke="#ffffff" stroke-width="2.5"/>
+<text x="334.6" y="277.6" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Rust</text>
+<text x="334.6" y="292.6" text-anchor="start" font-size="11" fill="#475569">213 SLOC, 5,492 tok</text>
+<circle cx="257.2" cy="236.4" r="7" fill="#06B6D4" stroke="#ffffff" stroke-width="2.5"/>
+<text x="243.2" y="218.4" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Go</text>
+<text x="243.2" y="233.4" text-anchor="end" font-size="11" fill="#475569">226 SLOC, 5,055 tok</text>
+<circle cx="301.1" cy="344.1" r="7" fill="#7C3AED" stroke="#ffffff" stroke-width="2.5"/>
+<text x="287.1" y="366.1" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Blood</text>
+<text x="287.1" y="381.1" text-anchor="end" font-size="11" fill="#475569">217 SLOC, 6,471 tok</text>
+<circle cx="608.1" cy="190.5" r="7" fill="#2563EB" stroke="#ffffff" stroke-width="2.5"/>
+<text x="622.1" y="178.5" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">TypeScript</text>
+<text x="622.1" y="193.5" text-anchor="start" font-size="11" fill="#475569">154 SLOC, 4,452 tok</text>
+<circle cx="715.3" cy="139.3" r="9" fill="#DC2626" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="715.3" cy="139.3" r="12" fill="none" stroke="#DC2626" stroke-width="1.5" stroke-opacity="0.45"/>
+<text x="729.3" y="127.3" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Ruby</text>
+<text x="729.3" y="142.3" text-anchor="start" font-size="11" fill="#475569">132 SLOC, 3,779 tok</text>
+<circle cx="705.6" cy="213.3" r="7" fill="#16A34A" stroke="#ffffff" stroke-width="2.5"/>
+<text x="719.6" y="231.3" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Python</text>
+<text x="719.6" y="246.3" text-anchor="start" font-size="11" fill="#475569">134 SLOC, 4,752 tok</text>
 </svg>

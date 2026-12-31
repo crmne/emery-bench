@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" width="900" height="490" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #ffffff;">
 <rect width="900" height="490" fill="#ffffff" rx="8"/>
 <text x="92" y="32" font-size="20" font-weight="700" fill="#0f172a">Agent Active Time vs. Total Input Tokens</text>
-<text x="92" y="52" font-size="13" fill="#475569">Median Phase 1+2 agent active time (seconds) vs. total input tokens (168 sessions)</text>
+<text x="92" y="52" font-size="13" fill="#475569">Median Phase 1+2 agent active time (seconds) vs. total input tokens (210 sessions)</text>
 <rect x="92" y="76" width="752" height="342" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="468.0" y="76" width="376.0" height="171.0" fill="#ecfdf5" fill-opacity="0.75"/>
 <line x1="92" y1="76.0" x2="844" y2="76.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="82" y="80.0" text-anchor="end" font-size="11" fill="#64748b">168k</text>
+<text x="82" y="80.0" text-anchor="end" font-size="11" fill="#64748b">152k</text>
 <line x1="92" y1="161.5" x2="844" y2="161.5" stroke="#e2e8f0" stroke-width="1"/>
-<text x="82" y="165.5" text-anchor="end" font-size="11" fill="#64748b">304k</text>
+<text x="82" y="165.5" text-anchor="end" font-size="11" fill="#64748b">283k</text>
 <line x1="92" y1="247.0" x2="844" y2="247.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="82" y="251.0" text-anchor="end" font-size="11" fill="#64748b">440k</text>
+<text x="82" y="251.0" text-anchor="end" font-size="11" fill="#64748b">415k</text>
 <line x1="92" y1="332.5" x2="844" y2="332.5" stroke="#e2e8f0" stroke-width="1"/>
-<text x="82" y="336.5" text-anchor="end" font-size="11" fill="#64748b">576k</text>
+<text x="82" y="336.5" text-anchor="end" font-size="11" fill="#64748b">546k</text>
 <line x1="92" y1="418.0" x2="844" y2="418.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="82" y="422.0" text-anchor="end" font-size="11" fill="#64748b">712k</text>
+<text x="82" y="422.0" text-anchor="end" font-size="11" fill="#64748b">677k</text>
 <line x1="92.0" y1="76" x2="92.0" y2="418" stroke="#e2e8f0" stroke-width="1"/>
-<text x="92.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">210s</text>
+<text x="92.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">218s</text>
 <line x1="280.0" y1="76" x2="280.0" y2="418" stroke="#e2e8f0" stroke-width="1"/>
-<text x="280.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">176s</text>
+<text x="280.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">183s</text>
 <line x1="468.0" y1="76" x2="468.0" y2="418" stroke="#e2e8f0" stroke-width="1"/>
-<text x="468.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">141s</text>
+<text x="468.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">147s</text>
 <line x1="656.0" y1="76" x2="656.0" y2="418" stroke="#e2e8f0" stroke-width="1"/>
-<text x="656.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">107s</text>
+<text x="656.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">112s</text>
 <line x1="844.0" y1="76" x2="844.0" y2="418" stroke="#e2e8f0" stroke-width="1"/>
-<text x="844.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">73s</text>
+<text x="844.0" y="438" text-anchor="middle" font-size="11" fill="#64748b">77s</text>
 <line x1="468.0" y1="76" x2="468.0" y2="418" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,4"/>
 <line x1="92" y1="247.0" x2="844" y2="247.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,4"/>
 <text x="104" y="96" font-size="11" font-weight="600" fill="#64748b">Fewer Input Tokens, Slower</text>
@@ -32,26 +32,26 @@
 <text x="832" y="408" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">Fast, High Context Overhead</text>
 <text x="468.0" y="472" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Agent Active Time (seconds, faster →)</text>
 <text x="22" y="247.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b" transform="rotate(-90 22 247.0)">Total Input Tokens (fewer ↑)</text>
-<circle cx="429.7" cy="210.4" r="7" fill="#E11D48" stroke="#ffffff" stroke-width="2.5"/>
-<text x="415.7" y="196.4" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Emery</text>
-<text x="415.7" y="211.4" text-anchor="end" font-size="11" fill="#475569">148s, 382k in tok</text>
-<circle cx="554.1" cy="137.2" r="7" fill="#D97706" stroke="#ffffff" stroke-width="2.5"/>
-<text x="568.1" y="145.2" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Rust</text>
-<text x="568.1" y="160.2" text-anchor="start" font-size="11" fill="#475569">126s, 265k in tok</text>
-<circle cx="341.3" cy="127.1" r="7" fill="#06B6D4" stroke="#ffffff" stroke-width="2.5"/>
-<text x="327.3" y="109.1" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Go</text>
-<text x="327.3" y="124.1" text-anchor="end" font-size="11" fill="#475569">164s, 249k in tok</text>
-<circle cx="242.1" cy="359.7" r="7" fill="#7C3AED" stroke="#ffffff" stroke-width="2.5"/>
-<text x="228.1" y="381.7" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Blood</text>
-<text x="228.1" y="396.7" text-anchor="end" font-size="11" fill="#475569">183s, 619k in tok</text>
-<circle cx="536.7" cy="139.8" r="7" fill="#2563EB" stroke="#ffffff" stroke-width="2.5"/>
-<text x="550.7" y="127.8" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">TypeScript</text>
-<text x="550.7" y="142.8" text-anchor="start" font-size="11" fill="#475569">129s, 269k in tok</text>
-<circle cx="744.3" cy="105.7" r="9" fill="#DC2626" stroke="#ffffff" stroke-width="2.5"/>
-<circle cx="744.3" cy="105.7" r="12" fill="none" stroke="#DC2626" stroke-width="1.5" stroke-opacity="0.45"/>
-<text x="730.3" y="93.7" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Ruby</text>
-<text x="730.3" y="108.7" text-anchor="end" font-size="11" fill="#475569">91s, 215k in tok</text>
-<circle cx="607.2" cy="112.4" r="7" fill="#16A34A" stroke="#ffffff" stroke-width="2.5"/>
-<text x="621.2" y="130.4" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Python</text>
-<text x="621.2" y="145.4" text-anchor="start" font-size="11" fill="#475569">116s, 226k in tok</text>
+<circle cx="453.3" cy="217.9" r="7" fill="#E11D48" stroke="#ffffff" stroke-width="2.5"/>
+<text x="439.3" y="203.9" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Emery</text>
+<text x="439.3" y="218.9" text-anchor="end" font-size="11" fill="#475569">150s, 370k in tok</text>
+<circle cx="563.9" cy="145.8" r="7" fill="#D97706" stroke="#ffffff" stroke-width="2.5"/>
+<text x="577.9" y="153.8" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Rust</text>
+<text x="577.9" y="168.8" text-anchor="start" font-size="11" fill="#475569">129s, 259k in tok</text>
+<circle cx="385.4" cy="124.5" r="7" fill="#06B6D4" stroke="#ffffff" stroke-width="2.5"/>
+<text x="371.4" y="106.5" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Go</text>
+<text x="371.4" y="121.5" text-anchor="end" font-size="11" fill="#475569">163s, 227k in tok</text>
+<circle cx="243.4" cy="360.5" r="7" fill="#7C3AED" stroke="#ffffff" stroke-width="2.5"/>
+<text x="229.4" y="382.5" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Blood</text>
+<text x="229.4" y="397.5" text-anchor="end" font-size="11" fill="#475569">189s, 589k in tok</text>
+<circle cx="531.9" cy="119.7" r="7" fill="#2563EB" stroke="#ffffff" stroke-width="2.5"/>
+<text x="545.9" y="107.7" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">TypeScript</text>
+<text x="545.9" y="122.7" text-anchor="start" font-size="11" fill="#475569">135s, 219k in tok</text>
+<circle cx="741.8" cy="104.0" r="9" fill="#DC2626" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="741.8" cy="104.0" r="12" fill="none" stroke="#DC2626" stroke-width="1.5" stroke-opacity="0.45"/>
+<text x="727.8" y="92.0" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Ruby</text>
+<text x="727.8" y="107.0" text-anchor="end" font-size="11" fill="#475569">96s, 195k in tok</text>
+<circle cx="624.7" cy="119.8" r="7" fill="#16A34A" stroke="#ffffff" stroke-width="2.5"/>
+<text x="638.7" y="137.8" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Python</text>
+<text x="638.7" y="152.8" text-anchor="start" font-size="11" fill="#475569">118s, 219k in tok</text>
 </svg>
