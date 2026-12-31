@@ -298,7 +298,7 @@ def boxes_overlap?(a, b, pad: 4)
   !(a[2] + pad < b[0] || b[2] + pad < a[0] || a[3] + pad < b[1] || b[3] + pad < a[1])
 end
 
-def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:, x_log: false, x_unit: "", y_unit: "", native_zoom: false)
+def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:, x_log: false, x_unit: "", y_unit: "", native_zoom: false, label_overrides: {})
   w = 960
   h = 520
   pad_l = 92
@@ -434,8 +434,18 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:
     end
   end
 
-  # Collision-free label placement (skip native cluster labels on main plot when zoomed inset shows them)
-  dot_coords.each do |p, cx, cy|
+  # Helper: do two 2D segments intersect? (prevents crossed leader lines)
+  segs_cross = lambda do |a, b|
+    ccw = ->(px, py, qx, qy, rx, ry) { (ry - py) * (qx - px) > (qy - py) * (rx - px) }
+    ax1, ay1, ax2, ay2 = a
+    bx1, by1, bx2, by2 = b
+    ccw.call(ax1, ay1, bx1, by1, bx2, by2) != ccw.call(ax2, ay2, bx1, by1, bx2, by2) &&
+      ccw.call(ax1, ay1, ax2, ay2, bx1, by1) != ccw.call(ax1, ay1, ax2, ay2, bx2, by2)
+  end
+  placed_leaders = []
+
+  # Collision-free label placement (top-to-bottom so higher dots claim upper labels and lower dots claim lower labels)
+  dot_coords.sort_by { |_, _, cy| cy }.each do |p, cx, cy|
     next if native_zoom && native_arms.include?(p[:arm])
 
     name = ARM_LABELS[p[:arm]]
@@ -446,9 +456,10 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:
     # Candidate offsets: [dx, dy, anchor]
     candidates = [
       [16, -10, "start"], [-16, -10, "end"],
-      [16, 20, "start"], [-16, 20, "end"],
+      [20, -28, "start"], [-20, -28, "end"],
+      [16, 22, "start"], [-16, 22, "end"],
       [0, -30, "middle"], [0, 32, "middle"],
-      [24, -36, "start"], [-24, -36, "end"],
+      [24, -40, "start"], [-24, -40, "end"],
       [24, 38, "start"], [-24, 38, "end"],
       [-36, -12, "end"], [36, -12, "start"],
       [-36, 24, "end"], [36, 24, "start"],
@@ -460,9 +471,17 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:
       [86, -46, "start"], [86, 48, "start"]
     ]
 
-    # Prefer zero box overlap AND zero frontier-line crossing; then allow frontier crossing if needed
+    # Prefer explicit per-chart override when provided, else collision-free candidate search
     chosen = nil
-    [true, false].each do |avoid_frontier|
+    if (ov = label_overrides[p[:arm]])
+      dx, dy, anchor = ov
+      lx = cx + dx
+      ly = cy + dy
+      x0 = anchor == "start" ? lx : (anchor == "end" ? lx - bw : lx - bw / 2.0)
+      chosen = [lx, ly, anchor, [x0, ly - 13, x0 + bw, ly + 17]]
+    end
+
+    [true, false].each do |strict|
       break if chosen
       candidates.each do |dx, dy, anchor|
         lx = cx + dx
@@ -475,7 +494,10 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:
         box = [x0, ly - 13, x0 + bw, ly + 17]
         next if box[0] < pad_l + 4 || box[2] > pad_l + plot_w - 4 || box[1] < pad_t + 4 || box[3] > pad_t + plot_h - 4
         next if placed_boxes.any? { |ob| boxes_overlap?(box, ob, pad: 5) }
-        next if avoid_frontier && hits_frontier.call(box)
+        tx_e = anchor == "start" ? box[0] - 3 : (anchor == "end" ? box[2] + 3 : (box[0] + box[2]) / 2.0)
+        ty_e = anchor == "middle" ? ((box[1] > cy) ? box[1] - 2 : box[3] + 2) : (box[1] + box[3]) / 2.0
+        seg = [cx, cy, tx_e, ty_e]
+        next if strict && (hits_frontier.call(box) || placed_leaders.any? { |l| segs_cross.call(seg, l) })
 
         chosen = [lx, ly, anchor, box]
         break
@@ -514,6 +536,7 @@ def write_pareto_svg(path, title, subtitle, x_label, y_label, points, quadrants:
       r_start = frontier_arms.include?(p[:arm]) ? 12.0 : 8.0
       sx = cx + (tx_end - cx) * (r_start / dist)
       sy = cy + (ty_end - cy) * (r_start / dist)
+      placed_leaders << [cx, cy, tx_end, ty_end]
       svg << %(<line x1="#{sx.round(1)}" y1="#{sy.round(1)}" x2="#{tx_end.round(1)}" y2="#{ty_end.round(1)}" stroke="#94a3b8" stroke-width="1"/>)
     end
 
@@ -682,7 +705,8 @@ if opts[:charts]
     "Agent Output Tokens (fewer ↑)",
     pareto_ergo_pts,
     quadrants: { tl: "Fewer Tokens, More Code", tr: "Small Code & Few Tokens", bl: "More Code & More Tokens", br: "Small Code, More Tokens" },
-    x_log: false, x_unit: "", y_unit: ""
+    x_log: false, x_unit: "", y_unit: "",
+    label_overrides: { "python" => [16, 4, "start"], "emery-skill" => [0, 32, "middle"] }
   )
 
   write_pareto_svg(
@@ -704,7 +728,8 @@ if opts[:charts]
     "Total Input Tokens (fewer ↑)",
     pareto_novelty_pts,
     quadrants: { tl: "Fewer Input Tokens, Slower", tr: "Fast & Low Context Overhead", bl: "Slower & High Context Overhead", br: "Fast, High Context Overhead" },
-    x_log: false, x_unit: "s", y_unit: "k"
+    x_log: false, x_unit: "s", y_unit: "k",
+    label_overrides: { "typescript" => [-16, -12, "end"], "rust" => [16, 22, "start"], "python" => [0, -28, "middle"] }
   )
 
   write_grouped_bar_svg(

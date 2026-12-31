@@ -44,22 +44,22 @@
 <circle cx="187.8" cy="151.5" r="8.5" fill="#DC2626" stroke="#ffffff" stroke-width="2.5"/>
 <circle cx="187.8" cy="151.5" r="11.5" fill="none" stroke="#DC2626" stroke-width="1.5" stroke-opacity="0.45"/>
 <circle cx="179.4" cy="155.9" r="6.5" fill="#16A34A" stroke="#ffffff" stroke-width="2.5"/>
-<line x1="805.4" y1="163.3" x2="790.7" y2="139.6" stroke="#94a3b8" stroke-width="1"/>
-<text x="787.7" y="137.6" text-anchor="end" font-size="13" font-weight="700" fill="#be123c">Emery</text>
-<text x="787.7" y="151.6" text-anchor="end" font-size="11" fill="#475569">5.1 ms, 142 SLOC</text>
-<line x1="808.9" y1="319.6" x2="794.2" y2="295.8" stroke="#94a3b8" stroke-width="1"/>
-<text x="791.2" y="293.8" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Rust</text>
-<text x="791.2" y="307.8" text-anchor="end" font-size="11" fill="#475569">5.1 ms, 213 SLOC</text>
-<text x="736.5" y="390.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Go</text>
-<text x="736.5" y="404.5" text-anchor="middle" font-size="11" fill="#475569">7.1 ms, 226 SLOC</text>
-<text x="823.3" y="370.6" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Blood</text>
-<text x="823.3" y="384.6" text-anchor="middle" font-size="11" fill="#475569">4.9 ms, 217 SLOC</text>
+<line x1="194.3" y1="141.5" x2="204.8" y2="125.5" stroke="#94a3b8" stroke-width="1"/>
+<text x="207.8" y="123.5" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Ruby</text>
+<text x="207.8" y="137.5" text-anchor="start" font-size="11" fill="#475569">72.8 ms, 132 SLOC</text>
+<text x="179.4" y="187.9" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Python</text>
+<text x="179.4" y="201.9" text-anchor="middle" font-size="11" fill="#475569">75.4 ms, 134 SLOC</text>
+<line x1="805.1" y1="163.5" x2="794.7" y2="147.6" stroke="#94a3b8" stroke-width="1"/>
+<text x="791.7" y="145.6" text-anchor="end" font-size="13" font-weight="700" fill="#be123c">Emery</text>
+<text x="791.7" y="159.6" text-anchor="end" font-size="11" fill="#475569">5.1 ms, 142 SLOC</text>
 <text x="436.5" y="232.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">TypeScript</text>
 <text x="436.5" y="246.0" text-anchor="middle" font-size="11" fill="#475569">25.3 ms, 154 SLOC</text>
-<line x1="193.4" y1="162.2" x2="208.8" y2="191.5" stroke="#94a3b8" stroke-width="1"/>
-<text x="211.8" y="189.5" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Ruby</text>
-<text x="211.8" y="203.5" text-anchor="start" font-size="11" fill="#475569">72.8 ms, 132 SLOC</text>
-<line x1="186.8" y1="152.8" x2="240.4" y2="129.9" stroke="#94a3b8" stroke-width="1"/>
-<text x="243.4" y="127.9" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Python</text>
-<text x="243.4" y="141.9" text-anchor="start" font-size="11" fill="#475569">75.4 ms, 134 SLOC</text>
+<line x1="808.6" y1="319.8" x2="798.2" y2="303.8" stroke="#94a3b8" stroke-width="1"/>
+<text x="795.2" y="301.8" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Rust</text>
+<text x="795.2" y="315.8" text-anchor="end" font-size="11" fill="#475569">5.1 ms, 213 SLOC</text>
+<text x="823.3" y="370.6" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Blood</text>
+<text x="823.3" y="384.6" text-anchor="middle" font-size="11" fill="#475569">4.9 ms, 217 SLOC</text>
+<line x1="732.8" y1="365.5" x2="715.5" y2="398.5" stroke="#94a3b8" stroke-width="1"/>
+<text x="712.5" y="396.5" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Go</text>
+<text x="712.5" y="410.5" text-anchor="end" font-size="11" fill="#475569">7.1 ms, 226 SLOC</text>
 </svg>

@@ -40,20 +40,21 @@
 <circle cx="768.2" cy="151.5" r="8.5" fill="#DC2626" stroke="#ffffff" stroke-width="2.5"/>
 <circle cx="768.2" cy="151.5" r="11.5" fill="none" stroke="#DC2626" stroke-width="1.5" stroke-opacity="0.45"/>
 <circle cx="758.2" cy="226.3" r="6.5" fill="#16A34A" stroke="#ffffff" stroke-width="2.5"/>
+<line x1="761.6" y1="141.5" x2="751.2" y2="125.5" stroke="#94a3b8" stroke-width="1"/>
+<text x="748.2" y="123.5" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Ruby</text>
+<text x="748.2" y="137.5" text-anchor="end" font-size="11" fill="#475569">132 SLOC, 3,779 tok</text>
+<line x1="653.4" y1="196.6" x2="640.7" y2="177.3" stroke="#94a3b8" stroke-width="1"/>
+<text x="637.7" y="175.3" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">TypeScript</text>
+<text x="637.7" y="189.3" text-anchor="end" font-size="11" fill="#475569">154 SLOC, 4,452 tok</text>
+<text x="774.2" y="230.3" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Python</text>
+<text x="774.2" y="244.3" text-anchor="start" font-size="11" fill="#475569">134 SLOC, 4,752 tok</text>
 <text x="718.0" y="275.9" text-anchor="middle" font-size="13" font-weight="700" fill="#be123c">Emery</text>
 <text x="718.0" y="289.9" text-anchor="middle" font-size="11" fill="#475569">142 SLOC, 4,981 tok</text>
+<line x1="300.6" y1="242.9" x2="313.2" y2="223.6" stroke="#94a3b8" stroke-width="1"/>
+<text x="316.2" y="221.6" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Go</text>
+<text x="316.2" y="235.6" text-anchor="start" font-size="11" fill="#475569">226 SLOC, 5,055 tok</text>
 <text x="361.5" y="315.2" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Rust</text>
 <text x="361.5" y="329.2" text-anchor="middle" font-size="11" fill="#475569">213 SLOC, 5,492 tok</text>
-<line x1="300.4" y1="242.8" x2="317.2" y2="215.6" stroke="#94a3b8" stroke-width="1"/>
-<text x="320.2" y="213.6" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Go</text>
-<text x="320.2" y="227.6" text-anchor="start" font-size="11" fill="#475569">226 SLOC, 5,055 tok</text>
 <text x="341.4" y="390.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Blood</text>
 <text x="341.4" y="404.5" text-anchor="middle" font-size="11" fill="#475569">217 SLOC, 6,471 tok</text>
-<line x1="653.5" y1="196.5" x2="636.7" y2="169.3" stroke="#94a3b8" stroke-width="1"/>
-<text x="633.7" y="167.3" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">TypeScript</text>
-<text x="633.7" y="181.3" text-anchor="end" font-size="11" fill="#475569">154 SLOC, 4,452 tok</text>
-<text x="768.2" y="183.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Ruby</text>
-<text x="768.2" y="197.5" text-anchor="middle" font-size="11" fill="#475569">132 SLOC, 3,779 tok</text>
-<text x="774.2" y="216.3" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Python</text>
-<text x="774.2" y="230.3" text-anchor="start" font-size="11" fill="#475569">134 SLOC, 4,752 tok</text>
 </svg>
